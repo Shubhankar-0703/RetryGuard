@@ -1,3 +1,6 @@
+from retryguard.amplification import calculate_amplification
+from retryguard.report import display_amplification
+
 from retryguard.config import load_config
 from retryguard.graph import (
     build_graph,
@@ -108,6 +111,15 @@ def main():
         )
 
     console.print(ranking)
+
+
+    result = calculate_amplification(
+        graph,
+        config["system"]["entrypoint"],
+        requests=100
+    )
+
+    display_amplification(result)
 
 
 if __name__ == "__main__":
