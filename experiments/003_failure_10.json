@@ -1,0 +1,106 @@
+{
+    "timestamp": "2026-12-17T13:32:03.184750+00:00",
+    "configuration": {
+        "requests": 100,
+        "concurrency": 10,
+        "failure_service": "database",
+        "failure_probability": 0.1,
+        "latency_ms": 0,
+        "timeout": 30.0,
+        "output": "experiments/003_failure_10.json"
+    },
+    "performance": {
+        "requests": 100,
+        "concurrency": 10,
+        "successful": 100,
+        "failed": 0,
+        "success_rate": 100.0,
+        "duration_seconds": 0.3115,
+        "throughput": 321.0,
+        "average_latency_ms": 29.77,
+        "min_latency_ms": 14.91,
+        "max_latency_ms": 68.47,
+        "p50_ms": 24.97,
+        "p95_ms": 55.39,
+        "p99_ms": 64.26,
+        "status_codes": {
+            "200": 100
+        },
+        "errors": {}
+    },
+    "metrics": {
+        "services": {
+            "gateway": {
+                "service": "gateway",
+                "received_requests": 100,
+                "successful_requests": 100,
+                "failed_requests": 0,
+                "outgoing_attempts": 100,
+                "outgoing_retries": 0,
+                "outgoing_failures": 0,
+                "total_latency_ms": 2855.4043020012614,
+                "average_latency_ms": 28.55
+            },
+            "orders": {
+                "service": "orders",
+                "received_requests": 100,
+                "successful_requests": 100,
+                "failed_requests": 0,
+                "outgoing_attempts": 200,
+                "outgoing_retries": 0,
+                "outgoing_failures": 0,
+                "total_latency_ms": 2525.019248000717,
+                "average_latency_ms": 25.25
+            },
+            "inventory": {
+                "service": "inventory",
+                "received_requests": 100,
+                "successful_requests": 100,
+                "failed_requests": 0,
+                "outgoing_attempts": 109,
+                "outgoing_retries": 9,
+                "outgoing_failures": 9,
+                "total_latency_ms": 199.8006220010211,
+                "average_latency_ms": 2.0
+            },
+            "payment": {
+                "service": "payment",
+                "received_requests": 100,
+                "successful_requests": 100,
+                "failed_requests": 0,
+                "outgoing_attempts": 213,
+                "outgoing_retries": 13,
+                "outgoing_failures": 13,
+                "total_latency_ms": 1188.265123993915,
+                "average_latency_ms": 11.88
+            },
+            "database": {
+                "service": "database",
+                "received_requests": 222,
+                "successful_requests": 200,
+                "failed_requests": 22,
+                "outgoing_attempts": 0,
+                "outgoing_retries": 0,
+                "outgoing_failures": 0,
+                "total_latency_ms": 1.7437129954487318,
+                "average_latency_ms": 0.01
+            },
+            "bank_api": {
+                "service": "bank_api",
+                "received_requests": 100,
+                "successful_requests": 100,
+                "failed_requests": 0,
+                "outgoing_attempts": 0,
+                "outgoing_retries": 0,
+                "outgoing_failures": 0,
+                "total_latency_ms": 0.8557890032534488,
+                "average_latency_ms": 0.01
+            }
+        },
+        "total_invocations": 722,
+        "total_retries": 22,
+        "total_outgoing_attempts": 622,
+        "total_failed_invocations": 22
+    },
+    "observed_amplification": 7.22
+}
