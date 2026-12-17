@@ -1,0 +1,42 @@
+system:
+  name: ecommerce-backend
+  entrypoint: gateway
+
+services:
+  gateway:
+    dependencies:
+      - service: orders
+        retries: 2
+        timeout_ms: 2000
+
+  orders:
+    dependencies:
+      - service: inventory
+        retries: 2
+        timeout_ms: 1500
+
+      - service: payment
+        retries: 2
+        timeout_ms: 3000
+
+  inventory:
+    dependencies:
+      - service: database
+        retries: 2
+        timeout_ms: 1000
+
+  payment:
+    dependencies:
+      - service: database
+        retries: 2
+        timeout_ms: 1000
+
+      - service: bank_api
+        retries: 2
+        timeout_ms: 3000
+
+  database:
+    dependencies: []
+
+  bank_api:
+    dependencies: []
