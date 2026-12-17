@@ -236,5 +236,71 @@ def version():
     )
 
 
+
+
+# Resilience CLI commands
+
+@app.command("recommend")
+def recommend_resilience(
+    config: str = typer.Option(
+        DEFAULT_CONFIG, "--config", "-c"
+    )
+):
+    """Analyze resilience risks and recommend improvements."""
+
+    from retryguard.config import load_config
+    from retryguard.graph import build_graph
+    from retryguard.resilience.recommender import generate_recommendations
+    from retryguard.resilience.report import display_recommendations
+
+    try:
+        data = load_config(config)
+        graph = build_graph(data)
+
+        recommendations = generate_recommendations(
+            graph,
+            data["system"]["entrypoint"]
+        )
+
+        display_recommendations(recommendations)
+
+    except (ValueError, OSError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=1)
+
+
+@app.command("optimize")
+def optimize_resilience(
+    config: str = typer.Option(
+        DEFAULT_CONFIG, "--config", "-c"
+    ),
+    requests: int = typer.Option(
+        100, "--requests", "-r", min=1
+    )
+):
+    """Compare theoretical retry policy alternatives."""
+
+    from retryguard.config import load_config
+    from retryguard.graph import build_graph
+    from retryguard.resilience.optimizer import evaluate_retry_limits
+    from retryguard.resilience.report import display_policy_comparison
+
+    try:
+        data = load_config(config)
+        graph = build_graph(data)
+
+        results = evaluate_retry_limits(
+            graph,
+            data["system"]["entrypoint"],
+            requests
+        )
+
+        display_policy_comparison(results)
+
+    except (ValueError, OSError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=1)
+
+
 if __name__ == "__main__":
     app()
