@@ -4,9 +4,7 @@ from pprint import pprint
 
 def main():
 
-    config = load_config(
-        "configs/services.yaml"
-    )
+    config = load_config("configs/services.yaml")
 
     print("\n===== RETRYGUARD =====")
 
@@ -25,7 +23,6 @@ def main():
         print(f"- {service}")
 
     print("\nComplete configuration:")
-
     pprint(config)
 
 

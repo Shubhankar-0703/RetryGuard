@@ -3,9 +3,7 @@ from pathlib import Path
 
 
 def load_config(file_path: str) -> dict:
-    """
-    Load a RetryGuard YAML configuration file.
-    """
+    """Load a RetryGuard YAML configuration file."""
 
     path = Path(file_path)
 
@@ -23,13 +21,9 @@ def load_config(file_path: str) -> dict:
         )
 
     if "system" not in config:
-        raise ValueError(
-            "Missing system section"
-        )
+        raise ValueError("Missing system section")
 
     if "services" not in config:
-        raise ValueError(
-            "Missing services section"
-        )
+        raise ValueError("Missing services section")
 
     return config
