@@ -1,6 +1,9 @@
 .venv/
+.venv-backup/
+venv/
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
 .env
 .DS_Store
@@ -8,3 +11,5 @@ __pycache__/
 dist/
 build/
 *.egg-info/
+.coverage
+htmlcov/
