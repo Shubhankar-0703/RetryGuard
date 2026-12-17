@@ -7,7 +7,7 @@ name = "retryguard"
 version = "0.1.0"
 description = "Distributed retry amplification and failure analysis engine"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 dependencies = [
     "PyYAML>=6.0,<7",
