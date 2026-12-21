@@ -157,7 +157,7 @@ def main():
     prefix = args.scenario or "all"
 
     save_json(
-        output / f"{prefix}_summary.json",
+        output / (f"{prefix}_suite_summary.json" if args.scenario else "all_summary.json"),
         summaries
     )
 
