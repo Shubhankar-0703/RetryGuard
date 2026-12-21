@@ -21,3 +21,6 @@ experiments/smoke/
 
 experiments/search/**/logs/
 experiments/search/smoke_*/
+
+experiments/validation/**/logs/
+experiments/validation/smoke_*/
