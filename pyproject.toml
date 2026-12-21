@@ -20,6 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+benchmark = ["matplotlib>=3.8,<4"]
 dev = [
     "pytest>=8,<10",
     "httpx2"

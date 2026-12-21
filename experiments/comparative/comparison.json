@@ -1,0 +1,337 @@
+{
+    "healthy": {
+        "success_rate": {
+            "baseline": 100.0,
+            "protected": 100.0,
+            "reduction_percent": 0.0
+        },
+        "throughput": {
+            "baseline": 384.16,
+            "protected": 366.6967,
+            "reduction_percent": 4.5458
+        },
+        "average_latency_ms": {
+            "baseline": 25.3567,
+            "protected": 26.53,
+            "reduction_percent": -4.6272
+        },
+        "p50_ms": {
+            "baseline": 22.3833,
+            "protected": 24.0733,
+            "reduction_percent": -7.5503
+        },
+        "p95_ms": {
+            "baseline": 42.3333,
+            "protected": 43.35,
+            "reduction_percent": -2.4017
+        },
+        "p99_ms": {
+            "baseline": 51.8667,
+            "protected": 52.5633,
+            "reduction_percent": -1.3431
+        },
+        "total_invocations": {
+            "baseline": 700,
+            "protected": 700,
+            "reduction_percent": 0.0
+        },
+        "total_retries": {
+            "baseline": 0,
+            "protected": 0,
+            "reduction_percent": null
+        },
+        "amplification": {
+            "baseline": 7.0,
+            "protected": 7.0,
+            "reduction_percent": 0.0
+        },
+        "circuit_rejections": {
+            "baseline": 0,
+            "protected": 0,
+            "reduction_percent": null
+        },
+        "budget_rejections": {
+            "baseline": 0,
+            "protected": 0,
+            "reduction_percent": null
+        },
+        "database_invocations": {
+            "baseline": 200,
+            "protected": 200,
+            "reduction_percent": 0.0
+        },
+        "bank_api_invocations": {
+            "baseline": 100,
+            "protected": 100,
+            "reduction_percent": 0.0
+        }
+    },
+    "failure_10": {
+        "success_rate": {
+            "baseline": 100.0,
+            "protected": 100.0,
+            "reduction_percent": 0.0
+        },
+        "throughput": {
+            "baseline": 474.9733,
+            "protected": 290.1533,
+            "reduction_percent": 38.9117
+        },
+        "average_latency_ms": {
+            "baseline": 20.9267,
+            "protected": 24.0267,
+            "reduction_percent": -14.8136
+        },
+        "p50_ms": {
+            "baseline": 18.2367,
+            "protected": 9.7367,
+            "reduction_percent": 46.6093
+        },
+        "p95_ms": {
+            "baseline": 35.07,
+            "protected": 91.4067,
+            "reduction_percent": -160.6407
+        },
+        "p99_ms": {
+            "baseline": 45.0133,
+            "protected": 161.2967,
+            "reduction_percent": -258.3312
+        },
+        "total_invocations": {
+            "baseline": 721.6667,
+            "protected": 722,
+            "reduction_percent": -0.0462
+        },
+        "total_retries": {
+            "baseline": 21.6667,
+            "protected": 21.3333,
+            "reduction_percent": 1.5388
+        },
+        "amplification": {
+            "baseline": 7.2167,
+            "protected": 7.22,
+            "reduction_percent": -0.0457
+        },
+        "circuit_rejections": {
+            "baseline": 0,
+            "protected": 0,
+            "reduction_percent": null
+        },
+        "budget_rejections": {
+            "baseline": 0,
+            "protected": 0,
+            "reduction_percent": null
+        },
+        "database_invocations": {
+            "baseline": 221.6667,
+            "protected": 221.3333,
+            "reduction_percent": 0.1504
+        },
+        "bank_api_invocations": {
+            "baseline": 100,
+            "protected": 100,
+            "reduction_percent": 0.0
+        }
+    },
+    "failure_50": {
+        "success_rate": {
+            "baseline": 100.0,
+            "protected": 4.3333,
+            "reduction_percent": 95.6667
+        },
+        "throughput": {
+            "baseline": 354.91,
+            "protected": 250.6533,
+            "reduction_percent": 29.3755
+        },
+        "average_latency_ms": {
+            "baseline": 27.79,
+            "protected": 25.2833,
+            "reduction_percent": 9.0202
+        },
+        "p50_ms": {
+            "baseline": 22.7633,
+            "protected": 1.1333,
+            "reduction_percent": 95.0214
+        },
+        "p95_ms": {
+            "baseline": 53.49,
+            "protected": 213.84,
+            "reduction_percent": -299.7757
+        },
+        "p99_ms": {
+            "baseline": 89.2467,
+            "protected": 330.0133,
+            "reduction_percent": -269.7765
+        },
+        "total_invocations": {
+            "baseline": 968,
+            "protected": 204.6667,
+            "reduction_percent": 78.8567
+        },
+        "total_retries": {
+            "baseline": 219,
+            "protected": 15.6667,
+            "reduction_percent": 92.8463
+        },
+        "amplification": {
+            "baseline": 9.68,
+            "protected": 2.0467,
+            "reduction_percent": 78.8564
+        },
+        "circuit_rejections": {
+            "baseline": 0,
+            "protected": 121.3333,
+            "reduction_percent": null
+        },
+        "budget_rejections": {
+            "baseline": 0,
+            "protected": 3.6667,
+            "reduction_percent": null
+        },
+        "database_invocations": {
+            "baseline": 419.6667,
+            "protected": 40.6667,
+            "reduction_percent": 90.3098
+        },
+        "bank_api_invocations": {
+            "baseline": 115,
+            "protected": 14.6667,
+            "reduction_percent": 87.2463
+        }
+    },
+    "failure_100": {
+        "success_rate": {
+            "baseline": 0.0,
+            "protected": 0.0,
+            "reduction_percent": null
+        },
+        "throughput": {
+            "baseline": 33.2767,
+            "protected": 410.2533,
+            "reduction_percent": -1132.8545
+        },
+        "average_latency_ms": {
+            "baseline": 297.22,
+            "protected": 19.0467,
+            "reduction_percent": 93.5917
+        },
+        "p50_ms": {
+            "baseline": 296.23,
+            "protected": 1.35,
+            "reduction_percent": 99.5443
+        },
+        "p95_ms": {
+            "baseline": 352.4033,
+            "protected": 160.3167,
+            "reduction_percent": 54.5076
+        },
+        "p99_ms": {
+            "baseline": 367.0433,
+            "protected": 236.42,
+            "reduction_percent": 35.588
+        },
+        "total_invocations": {
+            "baseline": 8500,
+            "protected": 154.6667,
+            "reduction_percent": 98.1804
+        },
+        "total_retries": {
+            "baseline": 5000,
+            "protected": 2,
+            "reduction_percent": 99.96
+        },
+        "amplification": {
+            "baseline": 85.0,
+            "protected": 1.5467,
+            "reduction_percent": 98.1804
+        },
+        "circuit_rejections": {
+            "baseline": 0,
+            "protected": 142,
+            "reduction_percent": null
+        },
+        "budget_rejections": {
+            "baseline": 0,
+            "protected": 0,
+            "reduction_percent": null
+        },
+        "database_invocations": {
+            "baseline": 5400,
+            "protected": 12.6667,
+            "reduction_percent": 99.7654
+        },
+        "bank_api_invocations": {
+            "baseline": 900,
+            "protected": 10.6667,
+            "reduction_percent": 98.8148
+        }
+    },
+    "slow_database": {
+        "success_rate": {
+            "baseline": 0.0,
+            "protected": 0.0,
+            "reduction_percent": null
+        },
+        "throughput": {
+            "baseline": 1.66,
+            "protected": 77.8767,
+            "reduction_percent": -4591.3675
+        },
+        "average_latency_ms": {
+            "baseline": 6021.19,
+            "protected": 122.8333,
+            "reduction_percent": 97.96
+        },
+        "p50_ms": {
+            "baseline": 6019.5367,
+            "protected": 2.37,
+            "reduction_percent": 99.9606
+        },
+        "p95_ms": {
+            "baseline": 6036.97,
+            "protected": 1196.1167,
+            "reduction_percent": 80.1868
+        },
+        "p99_ms": {
+            "baseline": 6039.3333,
+            "protected": 1239.8967,
+            "reduction_percent": 79.4696
+        },
+        "total_invocations": {
+            "baseline": 8500,
+            "protected": 163.6667,
+            "reduction_percent": 98.0745
+        },
+        "total_retries": {
+            "baseline": 5000,
+            "protected": 3,
+            "reduction_percent": 99.94
+        },
+        "amplification": {
+            "baseline": 85.0,
+            "protected": 1.6367,
+            "reduction_percent": 98.0745
+        },
+        "circuit_rejections": {
+            "baseline": 0,
+            "protected": 143.6667,
+            "reduction_percent": null
+        },
+        "budget_rejections": {
+            "baseline": 0,
+            "protected": 0,
+            "reduction_percent": null
+        },
+        "database_invocations": {
+            "baseline": 5400,
+            "protected": 20,
+            "reduction_percent": 99.6296
+        },
+        "bank_api_invocations": {
+            "baseline": 900,
+            "protected": 10.6667,
+            "reduction_percent": 98.8148
+        }
+    }
+}
