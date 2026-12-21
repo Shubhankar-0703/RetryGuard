@@ -1,0 +1,47 @@
+{
+    "candidate_id": "candidate_004",
+    "settings": {
+        "mode": "protected",
+        "base_delay_ms": 25,
+        "max_delay_ms": 2000,
+        "failure_threshold": 15,
+        "recovery_timeout": 0.5,
+        "retry_ratio": 1.0,
+        "budget_capacity": 20,
+        "initial_tokens": 5,
+        "deadline_ms": 1900,
+        "minimum_attempt_ms": 50
+    },
+    "phase_seconds": 30,
+    "concurrency": 10,
+    "summaries": {
+        "healthy": {
+            "requests": 13329,
+            "successful": 13329,
+            "success_rate": 100.0,
+            "goodput": 454.203290157892,
+            "amplification": 7.0,
+            "max_window_p95_ms": 48.97
+        },
+        "outage": {
+            "requests": 78958,
+            "successful": 0,
+            "success_rate": 0.0,
+            "goodput": 0.0,
+            "amplification": 1.0056105777755262,
+            "max_window_p95_ms": 6.45
+        },
+        "recovery": {
+            "requests": 14211,
+            "successful": 13480,
+            "success_rate": 94.85609738934627,
+            "goodput": 459.24475427838047,
+            "amplification": 6.691365843360777,
+            "max_window_p95_ms": 39.01
+        }
+    },
+    "automatic_recovery": true,
+    "recovery_time_seconds": 2.068570291001379,
+    "confirmation_time_seconds": 4.149445083003229,
+    "consecutive_healthy_windows": 28
+}
