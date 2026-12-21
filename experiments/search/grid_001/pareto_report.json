@@ -1,0 +1,235 @@
+{
+    "total_candidates": 16,
+    "feasible_candidates": 12,
+    "pareto_candidates": 3,
+    "frontier": [
+        {
+            "candidate_id": "candidate_004",
+            "settings": {
+                "mode": "protected",
+                "base_delay_ms": 25,
+                "max_delay_ms": 2000,
+                "failure_threshold": 15,
+                "recovery_timeout": 0.5,
+                "retry_ratio": 1.0,
+                "budget_capacity": 20,
+                "initial_tokens": 5,
+                "deadline_ms": 1900,
+                "minimum_attempt_ms": 50
+            },
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 91.81,
+                "partial_amplification": 9.36,
+                "outage_amplification": 1.97
+            }
+        },
+        {
+            "candidate_id": "candidate_007",
+            "settings": {
+                "mode": "protected",
+                "base_delay_ms": 10,
+                "max_delay_ms": 2000,
+                "failure_threshold": 15,
+                "recovery_timeout": 1.0,
+                "retry_ratio": 1.0,
+                "budget_capacity": 20,
+                "initial_tokens": 5,
+                "deadline_ms": 1900,
+                "minimum_attempt_ms": 50
+            },
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 71.21,
+                "partial_amplification": 9.13,
+                "outage_amplification": 2.09
+            }
+        },
+        {
+            "candidate_id": "candidate_011",
+            "settings": {
+                "mode": "protected",
+                "base_delay_ms": 10,
+                "max_delay_ms": 2000,
+                "failure_threshold": 20,
+                "recovery_timeout": 0.5,
+                "retry_ratio": 1.0,
+                "budget_capacity": 20,
+                "initial_tokens": 5,
+                "deadline_ms": 1900,
+                "minimum_attempt_ms": 50
+            },
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 66.87,
+                "partial_amplification": 9.46,
+                "outage_amplification": 2.33
+            }
+        }
+    ],
+    "dominance_analysis": [
+        {
+            "candidate_id": "candidate_001",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 104.52,
+                "partial_amplification": 10.0,
+                "outage_amplification": 2.08
+            },
+            "dominated_by": [
+                "candidate_003",
+                "candidate_004",
+                "candidate_008"
+            ],
+            "pareto_optimal": false
+        },
+        {
+            "candidate_id": "candidate_002",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 138.98,
+                "partial_amplification": 9.94,
+                "outage_amplification": 2.01
+            },
+            "dominated_by": [
+                "candidate_004",
+                "candidate_008"
+            ],
+            "pareto_optimal": false
+        },
+        {
+            "candidate_id": "candidate_003",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 99.11,
+                "partial_amplification": 9.39,
+                "outage_amplification": 2.06
+            },
+            "dominated_by": [
+                "candidate_004"
+            ],
+            "pareto_optimal": false
+        },
+        {
+            "candidate_id": "candidate_004",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 91.81,
+                "partial_amplification": 9.36,
+                "outage_amplification": 1.97
+            },
+            "dominated_by": [],
+            "pareto_optimal": true
+        },
+        {
+            "candidate_id": "candidate_007",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 71.21,
+                "partial_amplification": 9.13,
+                "outage_amplification": 2.09
+            },
+            "dominated_by": [],
+            "pareto_optimal": true
+        },
+        {
+            "candidate_id": "candidate_008",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 100.3,
+                "partial_amplification": 9.54,
+                "outage_amplification": 1.99
+            },
+            "dominated_by": [
+                "candidate_004"
+            ],
+            "pareto_optimal": false
+        },
+        {
+            "candidate_id": "candidate_009",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 84.22,
+                "partial_amplification": 9.32,
+                "outage_amplification": 2.23
+            },
+            "dominated_by": [
+                "candidate_007"
+            ],
+            "pareto_optimal": false
+        },
+        {
+            "candidate_id": "candidate_011",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 66.87,
+                "partial_amplification": 9.46,
+                "outage_amplification": 2.33
+            },
+            "dominated_by": [],
+            "pareto_optimal": true
+        },
+        {
+            "candidate_id": "candidate_012",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 126.25,
+                "partial_amplification": 9.97,
+                "outage_amplification": 2.25
+            },
+            "dominated_by": [
+                "candidate_003",
+                "candidate_004",
+                "candidate_007",
+                "candidate_008",
+                "candidate_009",
+                "candidate_014",
+                "candidate_016"
+            ],
+            "pareto_optimal": false
+        },
+        {
+            "candidate_id": "candidate_014",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 119.45,
+                "partial_amplification": 9.92,
+                "outage_amplification": 2.22
+            },
+            "dominated_by": [
+                "candidate_003",
+                "candidate_004",
+                "candidate_007",
+                "candidate_008"
+            ],
+            "pareto_optimal": false
+        },
+        {
+            "candidate_id": "candidate_015",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 99.37,
+                "partial_amplification": 9.33,
+                "outage_amplification": 2.32
+            },
+            "dominated_by": [
+                "candidate_007",
+                "candidate_009"
+            ],
+            "pareto_optimal": false
+        },
+        {
+            "candidate_id": "candidate_016",
+            "objectives": {
+                "failure_rate": 0.0,
+                "p95_ms": 116.93,
+                "partial_amplification": 9.25,
+                "outage_amplification": 2.23
+            },
+            "dominated_by": [
+                "candidate_007"
+            ],
+            "pareto_optimal": false
+        }
+    ]
+}
