@@ -1,0 +1,4 @@
+mode,scenario,trial,success_rate,throughput,average_latency_ms,p50_ms,p95_ms,p99_ms,total_invocations,total_retries,amplification,circuit_rejections,budget_rejections,database_invocations,bank_api_invocations
+protected,failure_50,1,23.0,179.36,42.99,1.12,263.08,418.9,349,41,3.49,96,0,102,39
+protected,failure_50,2,36.0,124.4,55.66,1.12,281.4,369.94,468,76,4.68,87,0,165,51
+protected,failure_50,3,7.0,238.07,34.17,1.12,268.78,393.21,225,30,2.25,111,0,56,14
