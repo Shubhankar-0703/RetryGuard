@@ -1,0 +1,271 @@
+{
+    "candidate_id": "candidate_008",
+    "status": "completed",
+    "settings": {
+        "mode": "protected",
+        "base_delay_ms": 25,
+        "max_delay_ms": 2000,
+        "failure_threshold": 15,
+        "recovery_timeout": 1.0,
+        "retry_ratio": 1.0,
+        "budget_capacity": 20,
+        "initial_tokens": 5,
+        "deadline_ms": 1900,
+        "minimum_attempt_ms": 50
+    },
+    "summaries": {
+        "failure_50": {
+            "success_rate": {
+                "mean": 100.0,
+                "median": 100.0,
+                "stddev": 0,
+                "min": 100.0,
+                "max": 100.0,
+                "samples": 1
+            },
+            "throughput": {
+                "mean": 217.93,
+                "median": 217.93,
+                "stddev": 0,
+                "min": 217.93,
+                "max": 217.93,
+                "samples": 1
+            },
+            "average_latency_ms": {
+                "mean": 40.89,
+                "median": 40.89,
+                "stddev": 0,
+                "min": 40.89,
+                "max": 40.89,
+                "samples": 1
+            },
+            "p50_ms": {
+                "mean": 28.96,
+                "median": 28.96,
+                "stddev": 0,
+                "min": 28.96,
+                "max": 28.96,
+                "samples": 1
+            },
+            "p95_ms": {
+                "mean": 100.3,
+                "median": 100.3,
+                "stddev": 0,
+                "min": 100.3,
+                "max": 100.3,
+                "samples": 1
+            },
+            "p99_ms": {
+                "mean": 139.9,
+                "median": 139.9,
+                "stddev": 0,
+                "min": 139.9,
+                "max": 139.9,
+                "samples": 1
+            },
+            "total_invocations": {
+                "mean": 954,
+                "median": 954,
+                "stddev": 0,
+                "min": 954,
+                "max": 954,
+                "samples": 1
+            },
+            "total_retries": {
+                "mean": 201,
+                "median": 201,
+                "stddev": 0,
+                "min": 201,
+                "max": 201,
+                "samples": 1
+            },
+            "amplification": {
+                "mean": 9.54,
+                "median": 9.54,
+                "stddev": 0,
+                "min": 9.54,
+                "max": 9.54,
+                "samples": 1
+            },
+            "circuit_rejections": {
+                "mean": 0,
+                "median": 0,
+                "stddev": 0,
+                "min": 0,
+                "max": 0,
+                "samples": 1
+            },
+            "budget_rejections": {
+                "mean": 0,
+                "median": 0,
+                "stddev": 0,
+                "min": 0,
+                "max": 0,
+                "samples": 1
+            },
+            "database_invocations": {
+                "mean": 401,
+                "median": 401,
+                "stddev": 0,
+                "min": 401,
+                "max": 401,
+                "samples": 1
+            },
+            "bank_api_invocations": {
+                "mean": 117,
+                "median": 117,
+                "stddev": 0,
+                "min": 117,
+                "max": 117,
+                "samples": 1
+            }
+        },
+        "failure_100": {
+            "success_rate": {
+                "mean": 0.0,
+                "median": 0.0,
+                "stddev": 0,
+                "min": 0.0,
+                "max": 0.0,
+                "samples": 1
+            },
+            "throughput": {
+                "mean": 648.92,
+                "median": 648.92,
+                "stddev": 0,
+                "min": 648.92,
+                "max": 648.92,
+                "samples": 1
+            },
+            "average_latency_ms": {
+                "mean": 15.25,
+                "median": 15.25,
+                "stddev": 0,
+                "min": 15.25,
+                "max": 15.25,
+                "samples": 1
+            },
+            "p50_ms": {
+                "mean": 3.71,
+                "median": 3.71,
+                "stddev": 0,
+                "min": 3.71,
+                "max": 3.71,
+                "samples": 1
+            },
+            "p95_ms": {
+                "mean": 102.54,
+                "median": 102.54,
+                "stddev": 0,
+                "min": 102.54,
+                "max": 102.54,
+                "samples": 1
+            },
+            "p99_ms": {
+                "mean": 121.82,
+                "median": 121.82,
+                "stddev": 0,
+                "min": 121.82,
+                "max": 121.82,
+                "samples": 1
+            },
+            "total_invocations": {
+                "mean": 199,
+                "median": 199,
+                "stddev": 0,
+                "min": 199,
+                "max": 199,
+                "samples": 1
+            },
+            "total_retries": {
+                "mean": 31,
+                "median": 31,
+                "stddev": 0,
+                "min": 31,
+                "max": 31,
+                "samples": 1
+            },
+            "amplification": {
+                "mean": 1.99,
+                "median": 1.99,
+                "stddev": 0,
+                "min": 1.99,
+                "max": 1.99,
+                "samples": 1
+            },
+            "circuit_rejections": {
+                "mean": 163,
+                "median": 163,
+                "stddev": 0,
+                "min": 163,
+                "max": 163,
+                "samples": 1
+            },
+            "budget_rejections": {
+                "mean": 0,
+                "median": 0,
+                "stddev": 0,
+                "min": 0,
+                "max": 0,
+                "samples": 1
+            },
+            "database_invocations": {
+                "mean": 33,
+                "median": 33,
+                "stddev": 0,
+                "min": 33,
+                "max": 33,
+                "samples": 1
+            },
+            "bank_api_invocations": {
+                "mean": 16,
+                "median": 16,
+                "stddev": 0,
+                "min": 16,
+                "max": 16,
+                "samples": 1
+            }
+        }
+    },
+    "evaluation": {
+        "feasible": true,
+        "passed": 4,
+        "total": 4,
+        "checks": [
+            {
+                "scenario": "failure_50",
+                "metric": "success_rate",
+                "operator": ">=",
+                "target": 95,
+                "actual": 100.0,
+                "passed": true
+            },
+            {
+                "scenario": "failure_50",
+                "metric": "amplification",
+                "operator": "<=",
+                "target": 10,
+                "actual": 9.54,
+                "passed": true
+            },
+            {
+                "scenario": "failure_50",
+                "metric": "p95_ms",
+                "operator": "<=",
+                "target": 500,
+                "actual": 100.3,
+                "passed": true
+            },
+            {
+                "scenario": "failure_100",
+                "metric": "amplification",
+                "operator": "<=",
+                "target": 5,
+                "actual": 1.99,
+                "passed": true
+            }
+        ]
+    },
+    "duration_seconds": 3.711,
+    "timestamp": "2026-12-21T19:30:16.508867+00:00"
+}

@@ -1,0 +1,12 @@
+{
+    "mode": "protected",
+    "base_delay_ms": 25,
+    "max_delay_ms": 2000,
+    "failure_threshold": 20,
+    "recovery_timeout": 1.0,
+    "retry_ratio": 1.0,
+    "budget_capacity": 20,
+    "initial_tokens": 5,
+    "deadline_ms": 1900,
+    "minimum_attempt_ms": 50
+}

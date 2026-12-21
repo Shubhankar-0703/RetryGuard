@@ -1,0 +1,106 @@
+{
+    "success_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "stddev": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "samples": 1
+    },
+    "throughput": {
+        "mean": 792.21,
+        "median": 792.21,
+        "stddev": 0,
+        "min": 792.21,
+        "max": 792.21,
+        "samples": 1
+    },
+    "average_latency_ms": {
+        "mean": 12.42,
+        "median": 12.42,
+        "stddev": 0,
+        "min": 12.42,
+        "max": 12.42,
+        "samples": 1
+    },
+    "p50_ms": {
+        "mean": 3.65,
+        "median": 3.65,
+        "stddev": 0,
+        "min": 3.65,
+        "max": 3.65,
+        "samples": 1
+    },
+    "p95_ms": {
+        "mean": 74.27,
+        "median": 74.27,
+        "stddev": 0,
+        "min": 74.27,
+        "max": 74.27,
+        "samples": 1
+    },
+    "p99_ms": {
+        "mean": 82.79,
+        "median": 82.79,
+        "stddev": 0,
+        "min": 82.79,
+        "max": 82.79,
+        "samples": 1
+    },
+    "total_invocations": {
+        "mean": 221,
+        "median": 221,
+        "stddev": 0,
+        "min": 221,
+        "max": 221,
+        "samples": 1
+    },
+    "total_retries": {
+        "mean": 50,
+        "median": 50,
+        "stddev": 0,
+        "min": 50,
+        "max": 50,
+        "samples": 1
+    },
+    "amplification": {
+        "mean": 2.21,
+        "median": 2.21,
+        "stddev": 0,
+        "min": 2.21,
+        "max": 2.21,
+        "samples": 1
+    },
+    "circuit_rejections": {
+        "mean": 165,
+        "median": 165,
+        "stddev": 0,
+        "min": 165,
+        "max": 165,
+        "samples": 1
+    },
+    "budget_rejections": {
+        "mean": 6,
+        "median": 6,
+        "stddev": 0,
+        "min": 6,
+        "max": 6,
+        "samples": 1
+    },
+    "database_invocations": {
+        "mean": 41,
+        "median": 41,
+        "stddev": 0,
+        "min": 41,
+        "max": 41,
+        "samples": 1
+    },
+    "bank_api_invocations": {
+        "mean": 20,
+        "median": 20,
+        "stddev": 0,
+        "min": 20,
+        "max": 20,
+        "samples": 1
+    }
+}

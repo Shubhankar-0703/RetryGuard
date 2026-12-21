@@ -1,0 +1,106 @@
+{
+    "success_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "stddev": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "samples": 1
+    },
+    "throughput": {
+        "mean": 540.64,
+        "median": 540.64,
+        "stddev": 0,
+        "min": 540.64,
+        "max": 540.64,
+        "samples": 1
+    },
+    "average_latency_ms": {
+        "mean": 18.31,
+        "median": 18.31,
+        "stddev": 0,
+        "min": 18.31,
+        "max": 18.31,
+        "samples": 1
+    },
+    "p50_ms": {
+        "mean": 3.61,
+        "median": 3.61,
+        "stddev": 0,
+        "min": 3.61,
+        "max": 3.61,
+        "samples": 1
+    },
+    "p95_ms": {
+        "mean": 130.71,
+        "median": 130.71,
+        "stddev": 0,
+        "min": 130.71,
+        "max": 130.71,
+        "samples": 1
+    },
+    "p99_ms": {
+        "mean": 155.22,
+        "median": 155.22,
+        "stddev": 0,
+        "min": 155.22,
+        "max": 155.22,
+        "samples": 1
+    },
+    "total_invocations": {
+        "mean": 223,
+        "median": 223,
+        "stddev": 0,
+        "min": 223,
+        "max": 223,
+        "samples": 1
+    },
+    "total_retries": {
+        "mean": 50,
+        "median": 50,
+        "stddev": 0,
+        "min": 50,
+        "max": 50,
+        "samples": 1
+    },
+    "amplification": {
+        "mean": 2.23,
+        "median": 2.23,
+        "stddev": 0,
+        "min": 2.23,
+        "max": 2.23,
+        "samples": 1
+    },
+    "circuit_rejections": {
+        "mean": 174,
+        "median": 174,
+        "stddev": 0,
+        "min": 174,
+        "max": 174,
+        "samples": 1
+    },
+    "budget_rejections": {
+        "mean": 0,
+        "median": 0,
+        "stddev": 0,
+        "min": 0,
+        "max": 0,
+        "samples": 1
+    },
+    "database_invocations": {
+        "mean": 40,
+        "median": 40,
+        "stddev": 0,
+        "min": 40,
+        "max": 40,
+        "samples": 1
+    },
+    "bank_api_invocations": {
+        "mean": 21,
+        "median": 21,
+        "stddev": 0,
+        "min": 21,
+        "max": 21,
+        "samples": 1
+    }
+}

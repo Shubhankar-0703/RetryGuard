@@ -1,0 +1,106 @@
+{
+    "success_rate": {
+        "mean": 100.0,
+        "median": 100.0,
+        "stddev": 0,
+        "min": 100.0,
+        "max": 100.0,
+        "samples": 1
+    },
+    "throughput": {
+        "mean": 165.62,
+        "median": 165.62,
+        "stddev": 0,
+        "min": 165.62,
+        "max": 165.62,
+        "samples": 1
+    },
+    "average_latency_ms": {
+        "mean": 52.02,
+        "median": 52.02,
+        "stddev": 0,
+        "min": 52.02,
+        "max": 52.02,
+        "samples": 1
+    },
+    "p50_ms": {
+        "mean": 43.06,
+        "median": 43.06,
+        "stddev": 0,
+        "min": 43.06,
+        "max": 43.06,
+        "samples": 1
+    },
+    "p95_ms": {
+        "mean": 126.72,
+        "median": 126.72,
+        "stddev": 0,
+        "min": 126.72,
+        "max": 126.72,
+        "samples": 1
+    },
+    "p99_ms": {
+        "mean": 173.0,
+        "median": 173.0,
+        "stddev": 0,
+        "min": 173.0,
+        "max": 173.0,
+        "samples": 1
+    },
+    "total_invocations": {
+        "mean": 1050,
+        "median": 1050,
+        "stddev": 0,
+        "min": 1050,
+        "max": 1050,
+        "samples": 1
+    },
+    "total_retries": {
+        "mean": 221,
+        "median": 221,
+        "stddev": 0,
+        "min": 221,
+        "max": 221,
+        "samples": 1
+    },
+    "amplification": {
+        "mean": 10.5,
+        "median": 10.5,
+        "stddev": 0,
+        "min": 10.5,
+        "max": 10.5,
+        "samples": 1
+    },
+    "circuit_rejections": {
+        "mean": 0,
+        "median": 0,
+        "stddev": 0,
+        "min": 0,
+        "max": 0,
+        "samples": 1
+    },
+    "budget_rejections": {
+        "mean": 54,
+        "median": 54,
+        "stddev": 0,
+        "min": 54,
+        "max": 54,
+        "samples": 1
+    },
+    "database_invocations": {
+        "mean": 424,
+        "median": 424,
+        "stddev": 0,
+        "min": 424,
+        "max": 424,
+        "samples": 1
+    },
+    "bank_api_invocations": {
+        "mean": 145,
+        "median": 145,
+        "stddev": 0,
+        "min": 145,
+        "max": 145,
+        "samples": 1
+    }
+}
