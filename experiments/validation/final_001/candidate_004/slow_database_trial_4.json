@@ -1,0 +1,359 @@
+{
+    "timestamp": "2026-12-21T19:35:38.357572+00:00",
+    "mode": "protected",
+    "scenario": "slow_database",
+    "trial": 4,
+    "configuration": {
+        "probability": 0.0,
+        "latency_ms": 1200,
+        "requests": 100,
+        "concurrency": 10,
+        "timeout": 30
+    },
+    "performance": {
+        "requests": 100,
+        "concurrency": 10,
+        "successful": 0,
+        "failed": 100,
+        "success_rate": 0.0,
+        "duration_seconds": 3.4519,
+        "throughput": 28.97,
+        "average_latency_ms": 311.02,
+        "min_latency_ms": 1.09,
+        "max_latency_ms": 1914.73,
+        "p50_ms": 2.29,
+        "p95_ms": 1910.67,
+        "p99_ms": 1914.1,
+        "status_codes": {
+            "504": 10,
+            "503": 90
+        },
+        "errors": {}
+    },
+    "metrics": {
+        "services": {
+            "gateway": {
+                "service": "gateway",
+                "received_requests": 100,
+                "successful_requests": 0,
+                "failed_requests": 100,
+                "outgoing_attempts": 28,
+                "outgoing_retries": 8,
+                "outgoing_failures": 18,
+                "total_latency_ms": 30744.199830996877,
+                "average_latency_ms": 307.44
+            },
+            "orders": {
+                "service": "orders",
+                "received_requests": 28,
+                "successful_requests": 0,
+                "failed_requests": 28,
+                "outgoing_attempts": 57,
+                "outgoing_retries": 17,
+                "outgoing_failures": 37,
+                "total_latency_ms": 30408.06629200415,
+                "average_latency_ms": 1086.0
+            },
+            "inventory": {
+                "service": "inventory",
+                "received_requests": 31,
+                "successful_requests": 0,
+                "failed_requests": 31,
+                "outgoing_attempts": 42,
+                "outgoing_retries": 12,
+                "outgoing_failures": 20,
+                "total_latency_ms": 34697.439127005055,
+                "average_latency_ms": 1119.27
+            },
+            "payment": {
+                "service": "payment",
+                "received_requests": 26,
+                "successful_requests": 0,
+                "failed_requests": 26,
+                "outgoing_attempts": 56,
+                "outgoing_retries": 10,
+                "outgoing_failures": 20,
+                "total_latency_ms": 29112.00837499746,
+                "average_latency_ms": 1119.69
+            },
+            "database": {
+                "service": "database",
+                "received_requests": 72,
+                "successful_requests": 40,
+                "failed_requests": 32,
+                "outgoing_attempts": 0,
+                "outgoing_retries": 0,
+                "outgoing_failures": 0,
+                "total_latency_ms": 71126.07020900396,
+                "average_latency_ms": 987.86
+            },
+            "bank_api": {
+                "service": "bank_api",
+                "received_requests": 26,
+                "successful_requests": 26,
+                "failed_requests": 0,
+                "outgoing_attempts": 0,
+                "outgoing_retries": 0,
+                "outgoing_failures": 0,
+                "total_latency_ms": 0.5671250019076979,
+                "average_latency_ms": 0.02
+            }
+        },
+        "total_invocations": 283,
+        "total_retries": 47,
+        "total_outgoing_attempts": 183,
+        "total_failed_invocations": 217
+    },
+    "resilience": {
+        "mode": "protected",
+        "services": {
+            "gateway": {
+                "service": "gateway",
+                "mode": "protected",
+                "settings": {
+                    "mode": "protected",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {
+                    "orders": {
+                        "state": "half_open",
+                        "consecutive_failures": 15,
+                        "failure_threshold": 15,
+                        "recovery_timeout": 0.5,
+                        "allowed_requests": 28,
+                        "blocked_requests": 88,
+                        "times_opened": 1,
+                        "probe_active": false
+                    }
+                },
+                "retry_budgets": {
+                    "orders": {
+                        "retry_ratio": 1.0,
+                        "capacity": 20,
+                        "available_tokens": 20.0,
+                        "original_requests": 100,
+                        "allowed_retries": 8,
+                        "denied_retries": 0,
+                        "total_attempted_retries": 8,
+                        "retry_denial_rate": 0.0,
+                        "observed_retry_ratio": 0.08
+                    }
+                }
+            },
+            "orders": {
+                "service": "orders",
+                "mode": "protected",
+                "settings": {
+                    "mode": "protected",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {
+                    "inventory": {
+                        "state": "half_open",
+                        "consecutive_failures": 15,
+                        "failure_threshold": 15,
+                        "recovery_timeout": 0.5,
+                        "allowed_requests": 31,
+                        "blocked_requests": 18,
+                        "times_opened": 1,
+                        "probe_active": false
+                    },
+                    "payment": {
+                        "state": "half_open",
+                        "consecutive_failures": 15,
+                        "failure_threshold": 15,
+                        "recovery_timeout": 0.5,
+                        "allowed_requests": 26,
+                        "blocked_requests": 17,
+                        "times_opened": 1,
+                        "probe_active": false
+                    }
+                },
+                "retry_budgets": {
+                    "inventory": {
+                        "retry_ratio": 1.0,
+                        "capacity": 20,
+                        "available_tokens": 20.0,
+                        "original_requests": 28,
+                        "allowed_retries": 11,
+                        "denied_retries": 0,
+                        "total_attempted_retries": 11,
+                        "retry_denial_rate": 0.0,
+                        "observed_retry_ratio": 0.3929
+                    },
+                    "payment": {
+                        "retry_ratio": 1.0,
+                        "capacity": 20,
+                        "available_tokens": 20.0,
+                        "original_requests": 28,
+                        "allowed_retries": 6,
+                        "denied_retries": 0,
+                        "total_attempted_retries": 6,
+                        "retry_denial_rate": 0.0,
+                        "observed_retry_ratio": 0.2143
+                    }
+                }
+            },
+            "inventory": {
+                "service": "inventory",
+                "mode": "protected",
+                "settings": {
+                    "mode": "protected",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {
+                    "database": {
+                        "state": "half_open",
+                        "consecutive_failures": 15,
+                        "failure_threshold": 15,
+                        "recovery_timeout": 0.5,
+                        "allowed_requests": 42,
+                        "blocked_requests": 9,
+                        "times_opened": 1,
+                        "probe_active": false
+                    }
+                },
+                "retry_budgets": {
+                    "database": {
+                        "retry_ratio": 1.0,
+                        "capacity": 20,
+                        "available_tokens": 19.0,
+                        "original_requests": 31,
+                        "allowed_retries": 12,
+                        "denied_retries": 0,
+                        "total_attempted_retries": 12,
+                        "retry_denial_rate": 0.0,
+                        "observed_retry_ratio": 0.3871
+                    }
+                }
+            },
+            "payment": {
+                "service": "payment",
+                "mode": "protected",
+                "settings": {
+                    "mode": "protected",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {
+                    "database": {
+                        "state": "half_open",
+                        "consecutive_failures": 15,
+                        "failure_threshold": 15,
+                        "recovery_timeout": 0.5,
+                        "allowed_requests": 30,
+                        "blocked_requests": 16,
+                        "times_opened": 1,
+                        "probe_active": false
+                    },
+                    "bank_api": {
+                        "state": "closed",
+                        "consecutive_failures": 0,
+                        "failure_threshold": 15,
+                        "recovery_timeout": 0.5,
+                        "allowed_requests": 26,
+                        "blocked_requests": 0,
+                        "times_opened": 0,
+                        "probe_active": false
+                    }
+                },
+                "retry_budgets": {
+                    "database": {
+                        "retry_ratio": 1.0,
+                        "capacity": 20,
+                        "available_tokens": 20.0,
+                        "original_requests": 26,
+                        "allowed_retries": 10,
+                        "denied_retries": 0,
+                        "total_attempted_retries": 10,
+                        "retry_denial_rate": 0.0,
+                        "observed_retry_ratio": 0.3846
+                    },
+                    "bank_api": {
+                        "retry_ratio": 1.0,
+                        "capacity": 20,
+                        "available_tokens": 20.0,
+                        "original_requests": 26,
+                        "allowed_retries": 0,
+                        "denied_retries": 0,
+                        "total_attempted_retries": 0,
+                        "retry_denial_rate": 0.0,
+                        "observed_retry_ratio": 0.0
+                    }
+                }
+            },
+            "database": {
+                "service": "database",
+                "mode": "protected",
+                "settings": {
+                    "mode": "protected",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {},
+                "retry_budgets": {}
+            },
+            "bank_api": {
+                "service": "bank_api",
+                "mode": "protected",
+                "settings": {
+                    "mode": "protected",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {},
+                "retry_budgets": {}
+            }
+        },
+        "total_circuit_rejections": 148,
+        "total_circuit_openings": 5,
+        "total_budget_rejections": 0,
+        "total_budget_approved_retries": 47
+    },
+    "observed_amplification": 2.83
+}
