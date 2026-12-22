@@ -1,0 +1,138 @@
+name: retryguard
+
+x-common-environment: &common-environment
+  RETRYGUARD_BIND_HOST: "0.0.0.0"
+  RETRYGUARD_GATEWAY_URL: "http://gateway:8000"
+  RETRYGUARD_ORDERS_URL: "http://orders:8001"
+  RETRYGUARD_INVENTORY_URL: "http://inventory:8002"
+  RETRYGUARD_PAYMENT_URL: "http://payment:8003"
+  RETRYGUARD_DATABASE_URL: "http://database:8004"
+  RETRYGUARD_BANK_API_URL: "http://bank_api:8005"
+
+  RETRYGUARD_MODE: "${RETRYGUARD_MODE:-baseline}"
+  RETRYGUARD_BASE_DELAY_MS: "${RETRYGUARD_BASE_DELAY_MS:-25}"
+  RETRYGUARD_MAX_DELAY_MS: "${RETRYGUARD_MAX_DELAY_MS:-2000}"
+  RETRYGUARD_FAILURE_THRESHOLD: "${RETRYGUARD_FAILURE_THRESHOLD:-15}"
+  RETRYGUARD_RECOVERY_TIMEOUT: "${RETRYGUARD_RECOVERY_TIMEOUT:-0.5}"
+  RETRYGUARD_RETRY_RATIO: "${RETRYGUARD_RETRY_RATIO:-1.0}"
+  RETRYGUARD_BUDGET_CAPACITY: "${RETRYGUARD_BUDGET_CAPACITY:-20}"
+  RETRYGUARD_INITIAL_TOKENS: "${RETRYGUARD_INITIAL_TOKENS:-5}"
+  RETRYGUARD_DEADLINE_MS: "${RETRYGUARD_DEADLINE_MS:-1900}"
+  RETRYGUARD_MINIMUM_ATTEMPT_MS: "${RETRYGUARD_MINIMUM_ATTEMPT_MS:-50}"
+
+x-common-service: &common-service
+  image: retryguard:0.1.0
+  environment: *common-environment
+  networks:
+    - retryguard-network
+  init: true
+  restart: "no"
+
+x-common-healthcheck: &common-healthcheck
+  interval: 5s
+  timeout: 3s
+  retries: 10
+  start_period: 10s
+
+services:
+
+  database:
+    <<: *common-service
+    command: ["database"]
+    ports:
+      - "127.0.0.1:8004:8004"
+    healthcheck:
+      <<: *common-healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health', timeout=2)"
+
+  bank_api:
+    <<: *common-service
+    command: ["bank_api"]
+    ports:
+      - "127.0.0.1:8005:8005"
+    healthcheck:
+      <<: *common-healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8005/health', timeout=2)"
+
+  inventory:
+    <<: *common-service
+    command: ["inventory"]
+    ports:
+      - "127.0.0.1:8002:8002"
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      <<: *common-healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2)"
+
+  payment:
+    <<: *common-service
+    command: ["payment"]
+    ports:
+      - "127.0.0.1:8003:8003"
+    depends_on:
+      database:
+        condition: service_healthy
+      bank_api:
+        condition: service_healthy
+    healthcheck:
+      <<: *common-healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=2)"
+
+  orders:
+    <<: *common-service
+    command: ["orders"]
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      inventory:
+        condition: service_healthy
+      payment:
+        condition: service_healthy
+    healthcheck:
+      <<: *common-healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"
+
+  gateway:
+    <<: *common-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["gateway"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      orders:
+        condition: service_healthy
+    healthcheck:
+      <<: *common-healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+
+networks:
+  retryguard-network:
+    driver: bridge

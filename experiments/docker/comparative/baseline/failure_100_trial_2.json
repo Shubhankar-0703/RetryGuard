@@ -1,0 +1,224 @@
+{
+    "timestamp": "2026-12-22T10:00:39.799811+00:00",
+    "mode": "baseline",
+    "scenario": "failure_100",
+    "trial": 2,
+    "configuration": {
+        "probability": 1.0,
+        "latency_ms": 0,
+        "requests": 100,
+        "concurrency": 10,
+        "timeout": 30
+    },
+    "performance": {
+        "requests": 100,
+        "concurrency": 10,
+        "successful": 0,
+        "failed": 100,
+        "success_rate": 0.0,
+        "duration_seconds": 1.8212,
+        "throughput": 54.91,
+        "average_latency_ms": 179.34,
+        "min_latency_ms": 103.17,
+        "max_latency_ms": 260.46,
+        "p50_ms": 180.52,
+        "p95_ms": 206.08,
+        "p99_ms": 232.07,
+        "status_codes": {
+            "503": 100
+        },
+        "errors": {}
+    },
+    "metrics": {
+        "services": {
+            "gateway": {
+                "service": "gateway",
+                "received_requests": 100,
+                "successful_requests": 0,
+                "failed_requests": 100,
+                "outgoing_attempts": 300,
+                "outgoing_retries": 200,
+                "outgoing_failures": 300,
+                "total_latency_ms": 17784.246523000096,
+                "average_latency_ms": 177.84
+            },
+            "orders": {
+                "service": "orders",
+                "received_requests": 300,
+                "successful_requests": 0,
+                "failed_requests": 300,
+                "outgoing_attempts": 1800,
+                "outgoing_retries": 1200,
+                "outgoing_failures": 1800,
+                "total_latency_ms": 17543.733917002784,
+                "average_latency_ms": 58.48
+            },
+            "inventory": {
+                "service": "inventory",
+                "received_requests": 900,
+                "successful_requests": 0,
+                "failed_requests": 900,
+                "outgoing_attempts": 2700,
+                "outgoing_retries": 1800,
+                "outgoing_failures": 2700,
+                "total_latency_ms": 2264.438113998949,
+                "average_latency_ms": 2.52
+            },
+            "payment": {
+                "service": "payment",
+                "received_requests": 900,
+                "successful_requests": 0,
+                "failed_requests": 900,
+                "outgoing_attempts": 3600,
+                "outgoing_retries": 1800,
+                "outgoing_failures": 2700,
+                "total_latency_ms": 15871.919816998798,
+                "average_latency_ms": 17.64
+            },
+            "database": {
+                "service": "database",
+                "received_requests": 5400,
+                "successful_requests": 0,
+                "failed_requests": 5400,
+                "outgoing_attempts": 0,
+                "outgoing_retries": 0,
+                "outgoing_failures": 0,
+                "total_latency_ms": 28.699926993112967,
+                "average_latency_ms": 0.01
+            },
+            "bank_api": {
+                "service": "bank_api",
+                "received_requests": 900,
+                "successful_requests": 900,
+                "failed_requests": 0,
+                "outgoing_attempts": 0,
+                "outgoing_retries": 0,
+                "outgoing_failures": 0,
+                "total_latency_ms": 3.2750999985182716,
+                "average_latency_ms": 0.0
+            }
+        },
+        "total_invocations": 8500,
+        "total_retries": 5000,
+        "total_outgoing_attempts": 8400,
+        "total_failed_invocations": 7600
+    },
+    "resilience": {
+        "mode": "baseline",
+        "services": {
+            "gateway": {
+                "service": "gateway",
+                "mode": "baseline",
+                "settings": {
+                    "mode": "baseline",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {},
+                "retry_budgets": {}
+            },
+            "orders": {
+                "service": "orders",
+                "mode": "baseline",
+                "settings": {
+                    "mode": "baseline",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {},
+                "retry_budgets": {}
+            },
+            "inventory": {
+                "service": "inventory",
+                "mode": "baseline",
+                "settings": {
+                    "mode": "baseline",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {},
+                "retry_budgets": {}
+            },
+            "payment": {
+                "service": "payment",
+                "mode": "baseline",
+                "settings": {
+                    "mode": "baseline",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {},
+                "retry_budgets": {}
+            },
+            "database": {
+                "service": "database",
+                "mode": "baseline",
+                "settings": {
+                    "mode": "baseline",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {},
+                "retry_budgets": {}
+            },
+            "bank_api": {
+                "service": "bank_api",
+                "mode": "baseline",
+                "settings": {
+                    "mode": "baseline",
+                    "base_delay_ms": 25,
+                    "max_delay_ms": 2000,
+                    "failure_threshold": 15,
+                    "recovery_timeout": 0.5,
+                    "retry_ratio": 1.0,
+                    "budget_capacity": 20,
+                    "initial_tokens": 5,
+                    "deadline_ms": 1900,
+                    "minimum_attempt_ms": 50
+                },
+                "circuit_breakers": {},
+                "retry_budgets": {}
+            }
+        },
+        "total_circuit_rejections": 0,
+        "total_circuit_openings": 0,
+        "total_budget_rejections": 0,
+        "total_budget_approved_retries": 0
+    },
+    "observed_amplification": 85.0
+}

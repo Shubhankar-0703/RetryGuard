@@ -1,0 +1,106 @@
+{
+    "success_rate": {
+        "mean": 100.0,
+        "median": 100.0,
+        "stddev": 0.0,
+        "min": 100.0,
+        "max": 100.0,
+        "samples": 3
+    },
+    "throughput": {
+        "mean": 722.79,
+        "median": 733.1,
+        "stddev": 103.8495,
+        "min": 614.17,
+        "max": 821.1,
+        "samples": 3
+    },
+    "average_latency_ms": {
+        "mean": 13.68,
+        "median": 13.29,
+        "stddev": 2.0924,
+        "min": 11.81,
+        "max": 15.94,
+        "samples": 3
+    },
+    "p50_ms": {
+        "mean": 12.23,
+        "median": 12.45,
+        "stddev": 1.6312,
+        "min": 10.5,
+        "max": 13.74,
+        "samples": 3
+    },
+    "p95_ms": {
+        "mean": 24.6833,
+        "median": 20.05,
+        "stddev": 8.5147,
+        "min": 19.49,
+        "max": 34.51,
+        "samples": 3
+    },
+    "p99_ms": {
+        "mean": 30.6533,
+        "median": 23.47,
+        "stddev": 14.5518,
+        "min": 21.09,
+        "max": 47.4,
+        "samples": 3
+    },
+    "total_invocations": {
+        "mean": 722.3333,
+        "median": 722,
+        "stddev": 1.5275,
+        "min": 721,
+        "max": 724,
+        "samples": 3
+    },
+    "total_retries": {
+        "mean": 22.3333,
+        "median": 22,
+        "stddev": 1.5275,
+        "min": 21,
+        "max": 24,
+        "samples": 3
+    },
+    "amplification": {
+        "mean": 7.2233,
+        "median": 7.22,
+        "stddev": 0.0153,
+        "min": 7.21,
+        "max": 7.24,
+        "samples": 3
+    },
+    "circuit_rejections": {
+        "mean": 0,
+        "median": 0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0,
+        "samples": 3
+    },
+    "budget_rejections": {
+        "mean": 0,
+        "median": 0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0,
+        "samples": 3
+    },
+    "database_invocations": {
+        "mean": 222.3333,
+        "median": 222,
+        "stddev": 1.5275,
+        "min": 221,
+        "max": 224,
+        "samples": 3
+    },
+    "bank_api_invocations": {
+        "mean": 100,
+        "median": 100,
+        "stddev": 0.0,
+        "min": 100,
+        "max": 100,
+        "samples": 3
+    }
+}

@@ -1,0 +1,359 @@
+{
+  "comparison": {
+    "healthy": {
+      "success_rate": {
+        "baseline": 100.0,
+        "protected": 100.0,
+        "change": 0.0,
+        "reduction_pct": 0.0
+      },
+      "throughput": {
+        "baseline": 730.29,
+        "protected": 563.5667,
+        "change": -166.7233,
+        "reduction_pct": 22.829738870859522
+      },
+      "p95_ms": {
+        "baseline": 22.6967,
+        "protected": 31.3233,
+        "change": 8.6266,
+        "reduction_pct": -38.0081685883851
+      },
+      "p99_ms": {
+        "baseline": 25.77,
+        "protected": 35.7633,
+        "change": 9.9933,
+        "reduction_pct": -38.77881257275903
+      },
+      "total_invocations": {
+        "baseline": 700,
+        "protected": 700,
+        "change": 0,
+        "reduction_pct": 0.0
+      },
+      "total_retries": {
+        "baseline": 0,
+        "protected": 0,
+        "change": 0,
+        "reduction_pct": null
+      },
+      "amplification": {
+        "baseline": 7.0,
+        "protected": 7.0,
+        "change": 0.0,
+        "reduction_pct": 0.0
+      },
+      "database_invocations": {
+        "baseline": 200,
+        "protected": 200,
+        "change": 0,
+        "reduction_pct": 0.0
+      },
+      "bank_api_invocations": {
+        "baseline": 100,
+        "protected": 100,
+        "change": 0,
+        "reduction_pct": 0.0
+      }
+    },
+    "failure_10": {
+      "success_rate": {
+        "baseline": 100.0,
+        "protected": 100.0,
+        "change": 0.0,
+        "reduction_pct": 0.0
+      },
+      "throughput": {
+        "baseline": 722.79,
+        "protected": 668.79,
+        "change": -54.0,
+        "reduction_pct": 7.471049682480389
+      },
+      "p95_ms": {
+        "baseline": 24.6833,
+        "protected": 30.9933,
+        "change": 6.31,
+        "reduction_pct": -25.563842760084764
+      },
+      "p99_ms": {
+        "baseline": 30.6533,
+        "protected": 45.71,
+        "change": 15.0567,
+        "reduction_pct": -49.11934440990039
+      },
+      "total_invocations": {
+        "baseline": 722.3333,
+        "protected": 728.3333,
+        "change": 6.0,
+        "reduction_pct": -0.8306414781098975
+      },
+      "total_retries": {
+        "baseline": 22.3333,
+        "protected": 27,
+        "change": 4.6667,
+        "reduction_pct": -20.8957028294072
+      },
+      "amplification": {
+        "baseline": 7.2233,
+        "protected": 7.2833,
+        "change": 0.06,
+        "reduction_pct": -0.8306452729361872
+      },
+      "database_invocations": {
+        "baseline": 222.3333,
+        "protected": 227,
+        "change": 4.6667,
+        "reduction_pct": -2.0989658319289064
+      },
+      "bank_api_invocations": {
+        "baseline": 100,
+        "protected": 100.6667,
+        "change": 0.6667,
+        "reduction_pct": -0.6667000000000058
+      }
+    },
+    "failure_50": {
+      "success_rate": {
+        "baseline": 100.0,
+        "protected": 100.0,
+        "change": 0.0,
+        "reduction_pct": 0.0
+      },
+      "throughput": {
+        "baseline": 583.9667,
+        "protected": 236.7233,
+        "change": -347.2434,
+        "reduction_pct": 59.462876907193504
+      },
+      "p95_ms": {
+        "baseline": 30.3733,
+        "protected": 103.3867,
+        "change": 73.0134,
+        "reduction_pct": -240.3867870794415
+      },
+      "p99_ms": {
+        "baseline": 38.55,
+        "protected": 134.0133,
+        "change": 95.4633,
+        "reduction_pct": -247.63501945525292
+      },
+      "total_invocations": {
+        "baseline": 923.3333,
+        "protected": 954,
+        "change": 30.6667,
+        "reduction_pct": -3.3213033690001206
+      },
+      "total_retries": {
+        "baseline": 187.3333,
+        "protected": 207.6667,
+        "change": 20.3334,
+        "reduction_pct": -10.85413004521886
+      },
+      "amplification": {
+        "baseline": 9.2333,
+        "protected": 9.54,
+        "change": 0.3067,
+        "reduction_pct": -3.32167264141747
+      },
+      "database_invocations": {
+        "baseline": 387.3333,
+        "protected": 408,
+        "change": 20.6667,
+        "reduction_pct": -5.335637292223517
+      },
+      "bank_api_invocations": {
+        "baseline": 112,
+        "protected": 114.3333,
+        "change": 2.3333,
+        "reduction_pct": -2.083303571428566
+      }
+    },
+    "failure_100": {
+      "success_rate": {
+        "baseline": 0.0,
+        "protected": 0.0,
+        "change": 0.0,
+        "reduction_pct": null
+      },
+      "throughput": {
+        "baseline": 53.8433,
+        "protected": 744.7967,
+        "change": 690.9534,
+        "reduction_pct": -1283.2671845893547
+      },
+      "p95_ms": {
+        "baseline": 219.3733,
+        "protected": 95.3767,
+        "change": -123.9966,
+        "reduction_pct": 56.52310468046932
+      },
+      "p99_ms": {
+        "baseline": 236.4667,
+        "protected": 119.49,
+        "change": -116.9767,
+        "reduction_pct": 49.468572107616
+      },
+      "total_invocations": {
+        "baseline": 8500,
+        "protected": 199.3333,
+        "change": -8300.6667,
+        "reduction_pct": 97.65490235294118
+      },
+      "total_retries": {
+        "baseline": 5000,
+        "protected": 31.3333,
+        "change": -4968.6667,
+        "reduction_pct": 99.37333399999999
+      },
+      "amplification": {
+        "baseline": 85.0,
+        "protected": 1.9933,
+        "change": -83.0067,
+        "reduction_pct": 97.65494117647057
+      },
+      "database_invocations": {
+        "baseline": 5400,
+        "protected": 31.3333,
+        "change": -5368.6667,
+        "reduction_pct": 99.41975370370369
+      },
+      "bank_api_invocations": {
+        "baseline": 900,
+        "protected": 17,
+        "change": -883,
+        "reduction_pct": 98.11111111111111
+      }
+    },
+    "slow_database": {
+      "success_rate": {
+        "baseline": 0.0,
+        "protected": 0.0,
+        "change": 0.0,
+        "reduction_pct": null
+      },
+      "throughput": {
+        "baseline": 1.66,
+        "protected": 31.3467,
+        "change": 29.6867,
+        "reduction_pct": -1788.355421686747
+      },
+      "p95_ms": {
+        "baseline": 6045.1767,
+        "protected": 1914.8367,
+        "change": -4130.34,
+        "reduction_pct": 68.32455368922467
+      },
+      "p99_ms": {
+        "baseline": 6048.3333,
+        "protected": 1917.1433,
+        "change": -4131.19,
+        "reduction_pct": 68.30294884708157
+      },
+      "total_invocations": {
+        "baseline": 8500,
+        "protected": 284,
+        "change": -8216,
+        "reduction_pct": 96.65882352941176
+      },
+      "total_retries": {
+        "baseline": 5000,
+        "protected": 46,
+        "change": -4954,
+        "reduction_pct": 99.08
+      },
+      "amplification": {
+        "baseline": 85.0,
+        "protected": 2.84,
+        "change": -82.16,
+        "reduction_pct": 96.65882352941176
+      },
+      "database_invocations": {
+        "baseline": 5400,
+        "protected": 70.3333,
+        "change": -5329.6667,
+        "reduction_pct": 98.69753148148148
+      },
+      "bank_api_invocations": {
+        "baseline": 900,
+        "protected": 27.3333,
+        "change": -872.6667,
+        "reduction_pct": 96.96296666666666
+      }
+    }
+  },
+  "validation": [
+    {
+      "scenario": "healthy",
+      "metric": "success_rate",
+      "operator": ">=",
+      "target": 100,
+      "mean": 100.0,
+      "worst": 100.0,
+      "mean_pass": true,
+      "strict_pass": true
+    },
+    {
+      "scenario": "failure_10",
+      "metric": "success_rate",
+      "operator": ">=",
+      "target": 99,
+      "mean": 100.0,
+      "worst": 100.0,
+      "mean_pass": true,
+      "strict_pass": true
+    },
+    {
+      "scenario": "failure_50",
+      "metric": "success_rate",
+      "operator": ">=",
+      "target": 95,
+      "mean": 100.0,
+      "worst": 100.0,
+      "mean_pass": true,
+      "strict_pass": true
+    },
+    {
+      "scenario": "failure_50",
+      "metric": "amplification",
+      "operator": "<=",
+      "target": 10,
+      "mean": 9.54,
+      "worst": 9.67,
+      "mean_pass": true,
+      "strict_pass": true
+    },
+    {
+      "scenario": "failure_50",
+      "metric": "p95_ms",
+      "operator": "<=",
+      "target": 500,
+      "mean": 103.3867,
+      "worst": 131.23,
+      "mean_pass": true,
+      "strict_pass": true
+    },
+    {
+      "scenario": "failure_100",
+      "metric": "amplification",
+      "operator": "<=",
+      "target": 5,
+      "mean": 1.9933,
+      "worst": 2.02,
+      "mean_pass": true,
+      "strict_pass": true
+    },
+    {
+      "scenario": "slow_database",
+      "metric": "p95_ms",
+      "operator": "<=",
+      "target": 2000,
+      "mean": 1914.8367,
+      "worst": 1916.77,
+      "mean_pass": true,
+      "strict_pass": true
+    }
+  ],
+  "mean_score": 7,
+  "strict_score": 7,
+  "total_criteria": 7
+}
