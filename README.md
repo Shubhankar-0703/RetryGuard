@@ -361,6 +361,13 @@ Restore normal database operation:
       -H "Content-Type: application/json" \
       -d '{"failure_probability":0.0,"latency_ms":0}'
 
+
+### Technical Documentation
+
+- [System Architecture](docs/architecture.md)
+- [Resilience Engine Design](docs/resilience-design.md)
+- [Protected Request Lifecycle](docs/request-lifecycle.md)
+
 ## Resilience Policy
 
 RetryGuard supports two execution modes:
