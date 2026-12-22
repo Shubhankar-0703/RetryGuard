@@ -1,0 +1,16 @@
+.git
+.venv
+.venv-backup
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.DS_Store
+logs
+experiments
+assets
+.env
+.env.*
+*.egg-info
+build
+dist

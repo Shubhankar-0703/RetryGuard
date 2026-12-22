@@ -1,3 +1,4 @@
+import os
 import argparse
 
 import uvicorn
@@ -21,7 +22,7 @@ def main():
 
     uvicorn.run(
         app,
-        host="127.0.0.1",
+        host=os.getenv("RETRYGUARD_BIND_HOST", "127.0.0.1"),
         port=SERVICE_PORTS[args.service],
         log_level="warning"
     )
