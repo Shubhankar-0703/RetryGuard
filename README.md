@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Shubhankar-0703/RetryGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Shubhankar-0703/RetryGuard/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Tests](https://img.shields.io/badge/tests-444%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-454%20passed-brightgreen)
 ![Coverage](https://img.shields.io/badge/coverage-85.72%25-brightgreen)
 ![Docker](https://img.shields.io/badge/Docker-supported-2496ED)
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
@@ -45,7 +45,7 @@ RetryGuard investigates three engineering questions:
 | Policy candidates evaluated | 16 |
 | Finalist validation trials | 100 |
 | Docker comparative trials | 30 |
-| Automated tests | 444 |
+| Automated tests | 454 |
 | Local combined test coverage | 85.72% |
 | Remote CI jobs passed | 5/5 |
 
@@ -494,7 +494,7 @@ Execute tests with coverage enforcement:
       --cov-report=term-missing \
       --cov-fail-under=85
 
-The recorded local validation achieved 444 passing tests
+The recorded local validation achieved 454 passing tests
 and 85.72% combined statement and branch coverage.
 
 The test-count and coverage badges represent this
