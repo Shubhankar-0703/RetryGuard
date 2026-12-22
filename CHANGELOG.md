@@ -5,7 +5,7 @@ Notable changes to RetryGuard are documented here.
 The project follows semantic versioning for
 published releases.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-22
 
 ### Added
 
