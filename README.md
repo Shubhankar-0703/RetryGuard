@@ -54,6 +54,27 @@ conditions and do not constitute production guarantees.
 
 ## System Architecture
 
+```mermaid
+flowchart TD
+    C[Client] --> G[Gateway :8000]
+    G -->|2000 ms / 2 retries| O[Orders :8001]
+    O -->|1500 ms / 2 retries| I[Inventory :8002]
+    O -->|3000 ms / 2 retries| P[Payment :8003]
+    I -->|1000 ms / 2 retries| D[Database :8004]
+    P -->|1000 ms / 2 retries| D
+    P -->|3000 ms / 2 retries| B[Bank API :8005]
+
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef leaf fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef client fill:#f1f5f9,stroke:#64748b,color:#0f172a
+
+    class G,O,I,P app
+    class D,B leaf
+    class C client
+```
+
+See the [complete architecture documentation](docs/architecture.md) for implementation details.
+
 The laboratory models an e-commerce backend with six independently
 running HTTP services.
 
