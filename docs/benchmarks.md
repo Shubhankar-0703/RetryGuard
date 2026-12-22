@@ -5,18 +5,36 @@
 This report compares baseline and protected execution
 using recorded Docker benchmark experiments.
 
-| Measurement | Baseline | Protected | Reduction |
+| Measurement | Baseline | Protected | Relative change |
 |---|---:|---:|---:|
-| Complete outage amplification | 85.00 | 1.99 | 97.65% |
-| Complete outage retries | 5,000.00 | 31.33 | 99.37% |
-| Complete outage database invocations | 5,400.00 | 31.33 | 99.42% |
-| Slow database P95 latency | 6,045.18 | 1,914.84 | 68.32% |
+| 50% failure amplification | 9.23 | 9.54 | +3% |
+| 50% failure P95 latency (ms) | 30.37 | 103.39 | +240% |
+| 50% failure completion throughput (req/s) | 583.97 | 236.72 | -59% |
+| Complete outage amplification | 85.00 | 1.99 | -98% |
+| Complete outage retries | 5,000.00 | 31.33 | -99% |
+| Complete outage database invocations | 5,400.00 | 31.33 | -99% |
+| Slow database P95 time-to-fail (ms) | 6,045.18 | 1,914.84 | -68% |
+
+Both modes achieved 100% observed success in healthy
+and partial-failure scenarios.
+
+Protected execution incurred higher latency and lower
+completion throughput during partial failures.
 
 Both modes recorded zero successful root requests
 during complete outage and slow database scenarios.
 
+Executive summary changes are rounded descriptive
+estimates based on three trials per experimental cell.
+They are not confidence intervals or universal guarantees.
+
 Reduced amplification demonstrates failure containment,
 not restored end-to-end availability.
+
+The baseline uses immediate retries without the combined
+protected-mode mechanisms. It is a simple reference policy,
+not a representative comparison against all production
+retry implementations.
 
 ## 2. Experimental Methodology
 
@@ -241,8 +259,16 @@ and retry volume during complete database failure.
 
 ### Slow Dependency Containment
 
-Protected execution reduced tail latency and
+Protected execution reduced P95 time-to-fail and
 invocation amplification during slow database trials.
+
+Neither mode successfully completed root requests.
+The protected request deadline is 1900 ms.
+The observed time-to-fail is consistent with deadline
+enforcement, but its independent contribution has not
+been isolated experimentally.
+
+This is not an improvement in successful request latency.
 
 ### Retry Budget Interpretation
 
@@ -259,6 +285,11 @@ retry budget's contribution to failure containment.
 - Closed-loop workload rather than open-loop arrivals.
 - No claim of production-scale performance.
 - No comprehensive mechanism ablation study.
+- No formal confidence intervals for comparative effects.
+- Immediate retries provide a simple reference baseline.
+- Policy selection and validation used the same laboratory.
+- No independent held-out topology validation.
+- Individual mechanism contributions remain unestablished.
 - Random failure realizations may differ across trials.
 - Complete outages remain unavailable.
 - Faster failed requests do not imply improved goodput.

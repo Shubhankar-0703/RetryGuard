@@ -65,7 +65,15 @@ def test_report_generation(tmp_path, monkeypatch):
     content = output.read_text()
 
     assert "# RetryGuard" in content
-    assert "97.65%" in content
+    assert "-97.65%" in content
+    assert "50% failure amplification" in content
+    assert "50% failure P95 latency" in content
+    assert "50% failure completion throughput" in content
+    assert "Slow database P95 time-to-fail" in content
+    assert "zero successful root requests" in content
+    assert "No formal confidence intervals" in content
+    assert "No independent held-out topology validation" in content
+    assert "No comprehensive mechanism ablation study" in content
     assert "## 9. Limitations" in content
     assert content.count("![") == 8
 
