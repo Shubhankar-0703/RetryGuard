@@ -1,36 +1,29 @@
 import math
 import time
-
+from collections.abc import Callable
 from enum import Enum
 from threading import Lock
-from typing import Callable
 
 
 class CircuitState(str, Enum):
-
     CLOSED = "closed"
     OPEN = "open"
     HALF_OPEN = "half_open"
 
 
 class CircuitBreaker:
-
     def __init__(
         self,
         failure_threshold: int = 5,
         recovery_timeout: float = 10.0,
-        clock: Callable[[], float] = time.monotonic
+        clock: Callable[[], float] = time.monotonic,
     ):
 
         if type(failure_threshold) is not int or failure_threshold < 1:
-            raise ValueError(
-                "Failure threshold must be a positive integer"
-            )
+            raise ValueError("Failure threshold must be a positive integer")
 
         if not math.isfinite(recovery_timeout) or recovery_timeout <= 0:
-            raise ValueError(
-                "Recovery timeout must be positive and finite"
-            )
+            raise ValueError("Recovery timeout must be positive and finite")
 
         self.failure_threshold = failure_threshold
         self.recovery_timeout = recovery_timeout
@@ -51,11 +44,9 @@ class CircuitBreaker:
     def _refresh_state(self):
 
         if self._state == CircuitState.OPEN:
-
             elapsed = self._clock() - self._opened_at
 
             if elapsed >= self.recovery_timeout:
-
                 self._state = CircuitState.HALF_OPEN
                 self._probe_active = False
 
@@ -63,7 +54,6 @@ class CircuitBreaker:
     def state(self):
 
         with self._lock:
-
             self._refresh_state()
 
             return self._state
@@ -71,19 +61,15 @@ class CircuitBreaker:
     def acquire(self):
 
         with self._lock:
-
             self._refresh_state()
 
             if self._state == CircuitState.OPEN:
-
                 self.blocked_requests += 1
 
                 return None
 
             if self._state == CircuitState.HALF_OPEN:
-
                 if self._probe_active:
-
                     self.blocked_requests += 1
 
                     return None
@@ -105,12 +91,10 @@ class CircuitBreaker:
     def record_success(self, token: int):
 
         with self._lock:
-
             if token != self._generation:
                 return
 
             if self._state == CircuitState.HALF_OPEN:
-
                 self._state = CircuitState.CLOSED
                 self._generation += 1
                 self._probe_active = False
@@ -121,36 +105,27 @@ class CircuitBreaker:
     def record_failure(self, token: int):
 
         with self._lock:
-
             if token != self._generation:
                 return
 
             self._failures += 1
 
-            if self._state == CircuitState.HALF_OPEN:
-
-                self._open()
-
-            elif self._failures >= self.failure_threshold:
-
+            if (
+                self._state == CircuitState.HALF_OPEN
+                or self._failures >= self.failure_threshold
+            ):
                 self._open()
 
     def abandon(self, token: int):
 
         with self._lock:
-
-            if (
-                token == self._generation
-                and self._state == CircuitState.HALF_OPEN
-            ):
-
+            if token == self._generation and self._state == CircuitState.HALF_OPEN:
                 self._probe_active = False
                 self._generation += 1
 
     def snapshot(self):
 
         with self._lock:
-
             self._refresh_state()
 
             return {
@@ -161,13 +136,12 @@ class CircuitBreaker:
                 "allowed_requests": self.allowed_requests,
                 "blocked_requests": self.blocked_requests,
                 "times_opened": self.times_opened,
-                "probe_active": self._probe_active
+                "probe_active": self._probe_active,
             }
 
     def reset(self):
 
         with self._lock:
-
             self._state = CircuitState.CLOSED
             self._failures = 0
             self._opened_at = None

@@ -1,19 +1,16 @@
 from fastapi.testclient import TestClient
 
-from retryguard.lab.service import create_service
 from retryguard.lab.registry import get_service_url
+from retryguard.lab.service import create_service
 
 
 def test_service_url():
-    assert get_service_url("database") == (
-        "http://127.0.0.1:8004"
-    )
+    assert get_service_url("database") == ("http://127.0.0.1:8004")
 
 
 def test_health():
 
     with TestClient(create_service("database")) as client:
-
         response = client.get("/health")
 
         assert response.status_code == 200
@@ -23,7 +20,6 @@ def test_health():
 def test_successful_request():
 
     with TestClient(create_service("database")) as client:
-
         response = client.get("/process")
 
         assert response.status_code == 200
@@ -37,14 +33,7 @@ def test_successful_request():
 def test_injected_failure():
 
     with TestClient(create_service("database")) as client:
-
-        client.post(
-            "/settings",
-            json={
-                "failure_probability": 1.0,
-                "latency_ms": 0
-            }
-        )
+        client.post("/settings", json={"failure_probability": 1.0, "latency_ms": 0})
 
         response = client.get("/process")
 
@@ -58,7 +47,6 @@ def test_injected_failure():
 def test_metrics_reset():
 
     with TestClient(create_service("database")) as client:
-
         client.get("/process")
         client.post("/metrics/reset")
 
@@ -70,11 +58,7 @@ def test_metrics_reset():
 def test_invalid_failure_probability():
 
     with TestClient(create_service("database")) as client:
-
-        response = client.post(
-            "/settings",
-            json={"failure_probability": 1.5}
-        )
+        response = client.post("/settings", json={"failure_probability": 1.5})
 
         assert response.status_code == 422
 
@@ -82,26 +66,19 @@ def test_invalid_failure_probability():
 def test_trace_propagation():
 
     with TestClient(create_service("database")) as client:
-
-        response = client.get(
-            "/process",
-            headers={"X-Trace-ID": "test-trace-123"}
-        )
+        response = client.get("/process", headers={"X-Trace-ID": "test-trace-123"})
 
         assert response.json()["trace_id"] == "test-trace-123"
 
 
 def test_independent_service_metrics():
 
-    with TestClient(create_service("database")) as first:
-        with TestClient(create_service("bank_api")) as second:
+    with (
+        TestClient(create_service("database")) as first,
+        TestClient(create_service("bank_api")) as second,
+    ):
+        first.get("/process")
 
-            first.get("/process")
+        assert first.get("/metrics").json()["received_requests"] == 1
 
-            assert first.get("/metrics").json()[
-                "received_requests"
-            ] == 1
-
-            assert second.get("/metrics").json()[
-                "received_requests"
-            ] == 0
+        assert second.get("/metrics").json()["received_requests"] == 0

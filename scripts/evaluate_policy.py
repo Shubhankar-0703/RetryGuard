@@ -9,10 +9,7 @@ console = Console()
 
 parser = argparse.ArgumentParser()
 
-parser.add_argument(
-    "configuration",
-    help="Configuration directory name"
-)
+parser.add_argument("configuration", help="Configuration directory name")
 
 args = parser.parse_args()
 
@@ -26,44 +23,26 @@ path = (
 data = json.loads(path.read_text())
 
 criteria = {
-    "healthy": [
-        ("success_rate", ">=", 100)
-    ],
-    "failure_10": [
-        ("success_rate", ">=", 99)
-    ],
+    "healthy": [("success_rate", ">=", 100)],
+    "failure_10": [("success_rate", ">=", 99)],
     "failure_50": [
         ("success_rate", ">=", 95),
         ("amplification", "<=", 10),
-        ("p95_ms", "<=", 500)
+        ("p95_ms", "<=", 500),
     ],
-    "failure_100": [
-        ("amplification", "<=", 5)
-    ],
-    "slow_database": [
-        ("p95_ms", "<=", 2000)
-    ]
+    "failure_100": [("amplification", "<=", 5)],
+    "slow_database": [("p95_ms", "<=", 2000)],
 }
 
-table = Table(
-    title=f"Acceptance Report: {args.configuration}"
-)
+table = Table(title=f"Acceptance Report: {args.configuration}")
 
-for column in [
-    "Scenario",
-    "Metric",
-    "Target",
-    "Actual",
-    "Status"
-]:
+for column in ["Scenario", "Metric", "Target", "Actual", "Status"]:
     table.add_column(column)
 
 results = []
 
 for scenario, checks in criteria.items():
-
     for metric, operator, target in checks:
-
         actual = data[scenario][metric]["mean"]
 
         if operator == ">=":
@@ -78,9 +57,7 @@ for scenario, checks in criteria.items():
             metric,
             f"{operator} {target}",
             f"{actual:.4f}",
-            "[green]PASS[/green]"
-            if passed
-            else "[red]FAIL[/red]"
+            "[green]PASS[/green]" if passed else "[red]FAIL[/red]",
         )
 
 console.print(table)

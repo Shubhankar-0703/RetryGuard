@@ -3,11 +3,7 @@ import asyncio
 import httpx
 import pytest
 
-from retryguard.lab.load_generator import (
-    percentile,
-    generate_load,
-    send_request
-)
+from retryguard.lab.load_generator import generate_load, percentile, send_request
 
 
 def test_empty_percentile():
@@ -58,18 +54,10 @@ def test_successful_http_request():
 
     async def run():
 
-        transport = httpx.MockTransport(
-            lambda request: httpx.Response(200)
-        )
+        transport = httpx.MockTransport(lambda request: httpx.Response(200))
 
-        async with httpx.AsyncClient(
-            transport=transport
-        ) as client:
-
-            return await send_request(
-                client,
-                "http://test.local"
-            )
+        async with httpx.AsyncClient(transport=transport) as client:
+            return await send_request(client, "http://test.local")
 
     result = asyncio.run(run())
 
@@ -82,18 +70,10 @@ def test_failed_http_request():
 
     async def run():
 
-        transport = httpx.MockTransport(
-            lambda request: httpx.Response(503)
-        )
+        transport = httpx.MockTransport(lambda request: httpx.Response(503))
 
-        async with httpx.AsyncClient(
-            transport=transport
-        ) as client:
-
-            return await send_request(
-                client,
-                "http://test.local"
-            )
+        async with httpx.AsyncClient(transport=transport) as client:
+            return await send_request(client, "http://test.local")
 
     result = asyncio.run(run())
 
@@ -105,21 +85,12 @@ def test_network_error():
 
     def handler(request):
 
-        raise httpx.ConnectError(
-            "Connection failed",
-            request=request
-        )
+        raise httpx.ConnectError("Connection failed", request=request)
 
     async def run():
 
-        async with httpx.AsyncClient(
-            transport=httpx.MockTransport(handler)
-        ) as client:
-
-            return await send_request(
-                client,
-                "http://test.local"
-            )
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await send_request(client, "http://test.local")
 
     result = asyncio.run(run())
 

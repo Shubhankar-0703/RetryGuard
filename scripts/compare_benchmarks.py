@@ -6,114 +6,59 @@ from pathlib import Path
 from rich.console import Console
 from rich.table import Table
 
-from retryguard.lab.comparative import (
-    SCENARIOS,
-    run_trial
-)
-
-from retryguard.lab.statistics import (
-    summarize_trials,
-    extract_metrics
-)
-
-from retryguard.lab.collector import (
-    collect_resilience_metrics
-)
-
+from retryguard.lab.collector import collect_resilience_metrics
+from retryguard.lab.comparative import SCENARIOS, run_trial
+from retryguard.lab.statistics import extract_metrics, summarize_trials
 
 console = Console()
 
 
 def save_json(path, data):
 
-    path.write_text(
-        json.dumps(data, indent=4)
-    )
+    path.write_text(json.dumps(data, indent=4))
 
 
 def main():
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument(
-        "--mode",
-        required=True,
-        choices=["baseline", "protected"]
-    )
+    parser.add_argument("--mode", required=True, choices=["baseline", "protected"])
 
-    parser.add_argument(
-        "--requests",
-        type=int,
-        default=100
-    )
+    parser.add_argument("--requests", type=int, default=100)
 
-    parser.add_argument(
-        "--concurrency",
-        type=int,
-        default=10
-    )
+    parser.add_argument("--concurrency", type=int, default=10)
 
-    parser.add_argument(
-        "--trials",
-        type=int,
-        default=3
-    )
+    parser.add_argument("--trials", type=int, default=3)
 
-    parser.add_argument(
-        "--scenario",
-        choices=list(SCENARIOS),
-        default=None
-    )
+    parser.add_argument("--scenario", choices=list(SCENARIOS), default=None)
 
-    parser.add_argument(
-        "--output-dir",
-        default="experiments/comparative"
-    )
+    parser.add_argument("--output-dir", default="experiments/comparative")
 
     args = parser.parse_args()
 
-    if min(
-        args.requests,
-        args.concurrency,
-        args.trials
-    ) < 1:
-
-        parser.error(
-            "Requests, concurrency and trials "
-            "must be positive"
-        )
+    if min(args.requests, args.concurrency, args.trials) < 1:
+        parser.error("Requests, concurrency and trials must be positive")
 
     runtime = collect_resilience_metrics()
 
     if runtime["mode"] != args.mode:
-
         raise SystemExit(
-            f"Requested {args.mode}, but lab is "
-            f"running in {runtime['mode']} mode"
+            f"Requested {args.mode}, but lab is running in {runtime['mode']} mode"
         )
 
     output = Path(args.output_dir) / args.mode
 
-    output.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    output.mkdir(parents=True, exist_ok=True)
 
-    scenarios = (
-        [args.scenario]
-        if args.scenario
-        else list(SCENARIOS)
-    )
+    scenarios = [args.scenario] if args.scenario else list(SCENARIOS)
 
     all_results = []
     summaries = {}
 
     for scenario in scenarios:
-
         results = []
 
         for trial in range(1, args.trials + 1):
-
             console.print(
                 f"[cyan]{args.mode.upper()}[/cyan] | "
                 f"{scenario} | "
@@ -125,16 +70,13 @@ def main():
                 mode=args.mode,
                 trial=trial,
                 requests=args.requests,
-                concurrency=args.concurrency
+                concurrency=args.concurrency,
             )
 
             results.append(result)
             all_results.append(result)
 
-            save_json(
-                output / f"{scenario}_trial_{trial}.json",
-                result
-            )
+            save_json(output / f"{scenario}_trial_{trial}.json", result)
 
             performance = result["performance"]
 
@@ -145,20 +87,16 @@ def main():
                 f"{result['observed_amplification']:.2f}x"
             )
 
-        summaries[scenario] = summarize_trials(
-            results
-        )
+        summaries[scenario] = summarize_trials(results)
 
-        save_json(
-            output / f"{scenario}_summary.json",
-            summaries[scenario]
-        )
+        save_json(output / f"{scenario}_summary.json", summaries[scenario])
 
     prefix = args.scenario or "all"
 
     save_json(
-        output / (f"{prefix}_suite_summary.json" if args.scenario else "all_summary.json"),
-        summaries
+        output
+        / (f"{prefix}_suite_summary.json" if args.scenario else "all_summary.json"),
+        summaries,
     )
 
     rows = [
@@ -166,28 +104,18 @@ def main():
             "mode": result["mode"],
             "scenario": result["scenario"],
             "trial": result["trial"],
-            **extract_metrics(result)
+            **extract_metrics(result),
         }
         for result in all_results
     ]
 
-    with open(
-        output / f"{prefix}_results.csv",
-        "w",
-        newline=""
-    ) as file:
-
-        writer = csv.DictWriter(
-            file,
-            fieldnames=list(rows[0])
-        )
+    with open(output / f"{prefix}_results.csv", "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
 
         writer.writeheader()
         writer.writerows(rows)
 
-    table = Table(
-        title=f"{args.mode.upper()} Benchmark Summary"
-    )
+    table = Table(title=f"{args.mode.upper()} Benchmark Summary")
 
     for column in [
         "Scenario",
@@ -196,12 +124,11 @@ def main():
         "P95 ms",
         "Amplification",
         "Retries",
-        "Circuit Blocks"
+        "Circuit Blocks",
     ]:
         table.add_column(column)
 
     for scenario, summary in summaries.items():
-
         table.add_row(
             scenario,
             f"{summary['success_rate']['mean']:.2f}",
@@ -209,14 +136,12 @@ def main():
             f"{summary['p95_ms']['mean']:.2f}",
             f"{summary['amplification']['mean']:.2f}x",
             f"{summary['total_retries']['mean']:.2f}",
-            f"{summary['circuit_rejections']['mean']:.2f}"
+            f"{summary['circuit_rejections']['mean']:.2f}",
         )
 
     console.print(table)
 
-    console.print(
-        f"Results saved to {output}"
-    )
+    console.print(f"Results saved to {output}")
 
 
 if __name__ == "__main__":

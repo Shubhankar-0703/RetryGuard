@@ -1,40 +1,23 @@
 import asyncio
 import time
-from datetime import datetime, timezone
-
-from retryguard.lab.load_generator import generate_load
+from datetime import UTC, datetime
 
 from retryguard.lab.collector import (
     collect_metrics,
     collect_resilience_metrics,
+    configure_failure,
+    reset_all_failures,
     reset_all_metrics,
     reset_all_resilience,
-    reset_all_failures,
-    configure_failure
 )
-
+from retryguard.lab.load_generator import generate_load
 
 SCENARIOS = {
-    "healthy": {
-        "probability": 0.0,
-        "latency_ms": 0
-    },
-    "failure_10": {
-        "probability": 0.1,
-        "latency_ms": 0
-    },
-    "failure_50": {
-        "probability": 0.5,
-        "latency_ms": 0
-    },
-    "failure_100": {
-        "probability": 1.0,
-        "latency_ms": 0
-    },
-    "slow_database": {
-        "probability": 0.0,
-        "latency_ms": 1200
-    }
+    "healthy": {"probability": 0.0, "latency_ms": 0},
+    "failure_10": {"probability": 0.1, "latency_ms": 0},
+    "failure_50": {"probability": 0.5, "latency_ms": 0},
+    "failure_100": {"probability": 1.0, "latency_ms": 0},
+    "slow_database": {"probability": 0.0, "latency_ms": 1200},
 }
 
 
@@ -45,7 +28,6 @@ def wait_until_idle(timeout=60):
     consecutive_idle = 0
 
     while time.monotonic() < expires_at:
-
         metrics = collect_metrics()
 
         active = sum(
@@ -56,31 +38,20 @@ def wait_until_idle(timeout=60):
         )
 
         if active == 0:
-
             consecutive_idle += 1
 
             if consecutive_idle >= 3:
                 return metrics
 
         else:
-
             consecutive_idle = 0
 
         time.sleep(0.25)
 
-    raise RuntimeError(
-        "Services did not become idle"
-    )
+    raise RuntimeError("Services did not become idle")
 
 
-def run_trial(
-    scenario,
-    mode,
-    trial,
-    requests=100,
-    concurrency=10,
-    timeout=30
-):
+def run_trial(scenario, mode, trial, requests=100, concurrency=10, timeout=30):
 
     if scenario not in SCENARIOS:
         raise ValueError("Unknown benchmark scenario")
@@ -93,11 +64,7 @@ def run_trial(
     runtime = collect_resilience_metrics()
 
     if runtime["mode"] != mode:
-
-        raise RuntimeError(
-            f"Expected {mode} mode, "
-            f"found {runtime['mode']}"
-        )
+        raise RuntimeError(f"Expected {mode} mode, found {runtime['mode']}")
 
     wait_until_idle()
 
@@ -106,19 +73,12 @@ def run_trial(
     reset_all_resilience()
 
     try:
-
         configure_failure(
-            "database",
-            configuration["probability"],
-            configuration["latency_ms"]
+            "database", configuration["probability"], configuration["latency_ms"]
         )
 
         performance = asyncio.run(
-            generate_load(
-                requests=requests,
-                concurrency=concurrency,
-                timeout=timeout
-            )
+            generate_load(requests=requests, concurrency=concurrency, timeout=timeout)
         )
 
         metrics = wait_until_idle()
@@ -126,9 +86,7 @@ def run_trial(
         resilience = collect_resilience_metrics()
 
         return {
-            "timestamp": datetime.now(
-                timezone.utc
-            ).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "mode": mode,
             "scenario": scenario,
             "trial": trial,
@@ -136,17 +94,13 @@ def run_trial(
                 **configuration,
                 "requests": requests,
                 "concurrency": concurrency,
-                "timeout": timeout
+                "timeout": timeout,
             },
             "performance": performance,
             "metrics": metrics,
             "resilience": resilience,
-            "observed_amplification": (
-                metrics["total_invocations"]
-                / requests
-            )
+            "observed_amplification": (metrics["total_invocations"] / requests),
         }
 
     finally:
-
         reset_all_failures()

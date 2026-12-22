@@ -2,8 +2,8 @@ import pytest
 
 from retryguard.optimization.validation import (
     FULL_CRITERIA,
+    evaluate_full_policy,
     meets_target,
-    evaluate_full_policy
 )
 
 
@@ -12,16 +12,14 @@ def valid_summaries():
     summaries = {}
 
     for scenario, criteria in FULL_CRITERIA.items():
-
         summaries[scenario] = {}
 
         for metric, operator, target in criteria:
-
             summaries[scenario][metric] = {
                 "mean": target,
                 "min": target,
                 "max": target,
-                "stddev": 0.0
+                "stddev": 0.0,
             }
 
     return summaries
@@ -35,23 +33,17 @@ def valid_summaries():
         (90, ">=", 95, False),
         (9, "<=", 10, True),
         (10, "<=", 10, True),
-        (11, "<=", 10, False)
-    ]
+        (11, "<=", 10, False),
+    ],
 )
-def test_target_comparison(
-    actual, operator, target, expected
-):
+def test_target_comparison(actual, operator, target, expected):
 
-    assert meets_target(
-        actual, operator, target
-    ) == expected
+    assert meets_target(actual, operator, target) == expected
 
 
 def test_all_criteria_pass():
 
-    result = evaluate_full_policy(
-        valid_summaries()
-    )
+    result = evaluate_full_policy(valid_summaries())
 
     assert result["total"] == 7
     assert result["mean_passed"] == 7
@@ -68,7 +60,7 @@ def test_mean_pass_worst_fail():
         "mean": 96,
         "min": 80,
         "max": 100,
-        "stddev": 8.94
+        "stddev": 8.94,
     }
 
     result = evaluate_full_policy(data)
@@ -82,12 +74,7 @@ def test_amplification_worst_case():
 
     data = valid_summaries()
 
-    data["failure_100"]["amplification"] = {
-        "mean": 4,
-        "min": 2,
-        "max": 6,
-        "stddev": 2
-    }
+    data["failure_100"]["amplification"] = {"mean": 4, "min": 2, "max": 6, "stddev": 2}
 
     result = evaluate_full_policy(data)
 
@@ -103,7 +90,7 @@ def test_mean_failure():
         "mean": 2100,
         "min": 2000,
         "max": 2200,
-        "stddev": 100
+        "stddev": 100,
     }
 
     result = evaluate_full_policy(data)

@@ -1,10 +1,6 @@
 import pytest
 
-from retryguard.config import (
-    load_config,
-    validate_config,
-    ConfigurationError
-)
+from retryguard.config import ConfigurationError, load_config, validate_config
 
 
 @pytest.fixture
@@ -84,9 +80,7 @@ def test_duplicate_dependency(config):
 
 
 def test_self_dependency(config):
-    config["services"]["gateway"]["dependencies"].append({
-        "service": "gateway"
-    })
+    config["services"]["gateway"]["dependencies"].append({"service": "gateway"})
 
     with pytest.raises(ConfigurationError):
         validate_config(config)
@@ -95,11 +89,7 @@ def test_self_dependency(config):
 def test_duplicate_yaml_keys(tmp_path):
     path = tmp_path / "duplicate.yaml"
 
-    path.write_text(
-        "services:\n"
-        "  gateway: {}\n"
-        "  gateway: {}\n"
-    )
+    path.write_text("services:\n  gateway: {}\n  gateway: {}\n")
 
     with pytest.raises(ConfigurationError, match="Duplicate YAML key"):
         load_config(str(path))

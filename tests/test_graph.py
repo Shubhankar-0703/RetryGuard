@@ -1,16 +1,9 @@
-import pytest
 import networkx as nx
+import pytest
 
+from retryguard.analyzer import analyze_failure, rank_critical_services
 from retryguard.config import load_config
-from retryguard.graph import (
-    build_graph,
-    get_all_paths,
-    get_execution_order
-)
-from retryguard.analyzer import (
-    analyze_failure,
-    rank_critical_services
-)
+from retryguard.graph import build_graph, get_all_paths, get_execution_order
 
 
 @pytest.fixture
@@ -82,10 +75,9 @@ def test_unknown_service(graph):
 def test_cycle_detection():
     config = load_config("configs/services.yaml")
 
-    config["services"]["database"]["dependencies"].append({
-        "service": "gateway",
-        "retries": 1
-    })
+    config["services"]["database"]["dependencies"].append(
+        {"service": "gateway", "retries": 1}
+    )
 
     with pytest.raises(ValueError, match="Circular dependency"):
         build_graph(config)
@@ -103,10 +95,9 @@ def test_invalid_retries():
 def test_unknown_dependency():
     config = load_config("configs/services.yaml")
 
-    config["services"]["gateway"]["dependencies"].append({
-        "service": "unknown",
-        "retries": 1
-    })
+    config["services"]["gateway"]["dependencies"].append(
+        {"service": "unknown", "retries": 1}
+    )
 
     with pytest.raises(ValueError, match="Unknown dependency"):
         build_graph(config)

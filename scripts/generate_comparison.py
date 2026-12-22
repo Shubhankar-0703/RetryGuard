@@ -1,14 +1,11 @@
-import json
 import csv
+import json
 from pathlib import Path
 
 from rich.console import Console
 from rich.table import Table
 
-from retryguard.lab.statistics import (
-    compare_summaries
-)
-
+from retryguard.lab.statistics import compare_summaries
 
 ROOT = Path("experiments/comparative")
 
@@ -32,9 +29,7 @@ def main():
 
     comparisons = {}
 
-    table = Table(
-        title="RetryGuard Comparative Results"
-    )
+    table = Table(title="RetryGuard Comparative Results")
 
     for column in [
         "Scenario",
@@ -42,18 +37,14 @@ def main():
         "Protected Amp",
         "Reduction %",
         "Baseline Success",
-        "Protected Success"
+        "Protected Success",
     ]:
         table.add_column(column)
 
     rows = []
 
     for scenario in baseline:
-
-        comparison = compare_summaries(
-            baseline[scenario],
-            protected[scenario]
-        )
+        comparison = compare_summaries(baseline[scenario], protected[scenario])
 
         comparisons[scenario] = comparison
 
@@ -66,40 +57,23 @@ def main():
             f"{amp['protected']:.2f}x",
             f"{amp['reduction_percent']:.2f}%",
             f"{success['baseline']:.2f}%",
-            f"{success['protected']:.2f}%"
+            f"{success['protected']:.2f}%",
         )
 
         for metric, values in comparison.items():
-
-            rows.append({
-                "scenario": scenario,
-                "metric": metric,
-                **values
-            })
+            rows.append({"scenario": scenario, "metric": metric, **values})
 
     console.print(table)
 
-    (ROOT / "comparison.json").write_text(
-        json.dumps(comparisons, indent=4)
-    )
+    (ROOT / "comparison.json").write_text(json.dumps(comparisons, indent=4))
 
-    with open(
-        ROOT / "comparison.csv",
-        "w",
-        newline=""
-    ) as file:
-
-        writer = csv.DictWriter(
-            file,
-            fieldnames=list(rows[0])
-        )
+    with open(ROOT / "comparison.csv", "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
 
         writer.writeheader()
         writer.writerows(rows)
 
-    console.print(
-        "[green]Comparison reports generated[/green]"
-    )
+    console.print("[green]Comparison reports generated[/green]")
 
 
 if __name__ == "__main__":

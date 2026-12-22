@@ -6,14 +6,12 @@ from retryguard.resilience.settings import ResilienceSettings
 
 @dataclass(frozen=True)
 class PolicyCandidate:
-
     candidate_id: str
     settings: ResilienceSettings
 
 
 @dataclass(frozen=True)
 class SearchSpace:
-
     failure_thresholds: tuple = (15, 20)
 
     recovery_timeouts: tuple = (0.5, 1.0)
@@ -30,23 +28,14 @@ class SearchSpace:
             self.failure_thresholds,
             self.recovery_timeouts,
             self.retry_ratios,
-            self.base_delays_ms
+            self.base_delays_ms,
         )
 
         if any(not values for values in dimensions):
+            raise ValueError("Search dimensions cannot be empty")
 
-            raise ValueError(
-                "Search dimensions cannot be empty"
-            )
-
-        if any(
-            len(values) != len(set(values))
-            for values in dimensions
-        ):
-
-            raise ValueError(
-                "Search dimensions cannot contain duplicates"
-            )
+        if any(len(values) != len(set(values)) for values in dimensions):
+            raise ValueError("Search dimensions cannot contain duplicates")
 
     @property
     def size(self):
@@ -64,14 +53,10 @@ class SearchSpace:
             self.failure_thresholds,
             self.recovery_timeouts,
             self.retry_ratios,
-            self.base_delays_ms
+            self.base_delays_ms,
         )
 
-        for index, combination in enumerate(
-            combinations,
-            start=1
-        ):
-
+        for index, combination in enumerate(combinations, start=1):
             threshold, recovery, ratio, delay = combination
 
             settings = ResilienceSettings(
@@ -84,10 +69,9 @@ class SearchSpace:
                 budget_capacity=20,
                 initial_tokens=5,
                 deadline_ms=self.deadline_ms,
-                minimum_attempt_ms=50
+                minimum_attempt_ms=50,
             )
 
             yield PolicyCandidate(
-                candidate_id=f"candidate_{index:03d}",
-                settings=settings
+                candidate_id=f"candidate_{index:03d}", settings=settings
             )

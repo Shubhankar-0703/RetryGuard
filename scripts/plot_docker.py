@@ -4,15 +4,12 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-
 ROOT = Path("experiments/docker")
 OUTPUT = Path("assets/benchmarks/docker")
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
-data = json.loads(
-    (ROOT / "comparison.json").read_text()
-)["comparison"]
+data = json.loads((ROOT / "comparison.json").read_text())["comparison"]
 
 scenarios = list(data)
 
@@ -36,16 +33,9 @@ metrics = {
 }
 
 for metric, ylabel in metrics.items():
+    baseline = [data[s][metric]["baseline"] for s in scenarios]
 
-    baseline = [
-        data[s][metric]["baseline"]
-        for s in scenarios
-    ]
-
-    protected = [
-        data[s][metric]["protected"]
-        for s in scenarios
-    ]
+    protected = [data[s][metric]["protected"] for s in scenarios]
 
     x = np.arange(len(scenarios))
     width = 0.36

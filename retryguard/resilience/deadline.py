@@ -1,8 +1,6 @@
 import math
 import time
-
-from typing import Callable
-
+from collections.abc import Callable
 
 DEADLINE_HEADER = "X-Deadline-Ms"
 
@@ -12,12 +10,11 @@ class DeadlineExceeded(TimeoutError):
 
 
 class Deadline:
-
     def __init__(
         self,
         deadline_ms: float,
         wall_clock: Callable[[], float] = time.time,
-        monotonic_clock: Callable[[], float] = time.monotonic
+        monotonic_clock: Callable[[], float] = time.monotonic,
     ):
 
         if (
@@ -31,21 +28,16 @@ class Deadline:
         self.deadline_ms = deadline_ms
         self._clock = monotonic_clock
 
-        remaining_seconds = max(
-            0.0,
-            deadline_ms / 1000 - wall_clock()
-        )
+        remaining_seconds = max(0.0, deadline_ms / 1000 - wall_clock())
 
-        self._expires_at = (
-            monotonic_clock() + remaining_seconds
-        )
+        self._expires_at = monotonic_clock() + remaining_seconds
 
     @classmethod
     def from_timeout(
         cls,
         timeout_ms: float,
         wall_clock: Callable[[], float] = time.time,
-        monotonic_clock: Callable[[], float] = time.monotonic
+        monotonic_clock: Callable[[], float] = time.monotonic,
     ):
 
         if (
@@ -54,14 +46,12 @@ class Deadline:
             or not math.isfinite(timeout_ms)
             or timeout_ms <= 0
         ):
-            raise ValueError(
-                "Timeout must be positive and finite"
-            )
+            raise ValueError("Timeout must be positive and finite")
 
         return cls(
             deadline_ms=wall_clock() * 1000 + timeout_ms,
             wall_clock=wall_clock,
-            monotonic_clock=monotonic_clock
+            monotonic_clock=monotonic_clock,
         )
 
     @classmethod
@@ -69,32 +59,25 @@ class Deadline:
         cls,
         value: str,
         wall_clock: Callable[[], float] = time.time,
-        monotonic_clock: Callable[[], float] = time.monotonic
+        monotonic_clock: Callable[[], float] = time.monotonic,
     ):
 
         try:
-
             deadline_ms = float(value)
 
         except (TypeError, ValueError) as error:
-
-            raise ValueError(
-                "Invalid deadline header"
-            ) from error
+            raise ValueError("Invalid deadline header") from error
 
         return cls(
             deadline_ms=deadline_ms,
             wall_clock=wall_clock,
-            monotonic_clock=monotonic_clock
+            monotonic_clock=monotonic_clock,
         )
 
     @property
     def remaining_ms(self) -> float:
 
-        return max(
-            0.0,
-            (self._expires_at - self._clock()) * 1000
-        )
+        return max(0.0, (self._expires_at - self._clock()) * 1000)
 
     @property
     def expired(self) -> bool:
@@ -104,15 +87,9 @@ class Deadline:
     def ensure_active(self):
 
         if self.expired:
+            raise DeadlineExceeded("Request deadline exceeded")
 
-            raise DeadlineExceeded(
-                "Request deadline exceeded"
-            )
-
-    def effective_timeout_ms(
-        self,
-        configured_timeout_ms: float
-    ) -> float:
+    def effective_timeout_ms(self, configured_timeout_ms: float) -> float:
 
         if (
             isinstance(configured_timeout_ms, bool)
@@ -125,37 +102,22 @@ class Deadline:
         remaining = self.remaining_ms
 
         if remaining <= 0:
+            raise DeadlineExceeded("Request deadline exceeded")
 
-            raise DeadlineExceeded(
-                "Request deadline exceeded"
-            )
+        return min(configured_timeout_ms, remaining)
 
-        return min(
-            configured_timeout_ms,
-            remaining
-        )
-
-    def can_retry(
-        self,
-        backoff_ms: float = 0,
-        minimum_attempt_ms: float = 50
-    ) -> bool:
+    def can_retry(self, backoff_ms: float = 0, minimum_attempt_ms: float = 50) -> bool:
 
         for value in (backoff_ms, minimum_attempt_ms):
-
             if (
                 isinstance(value, bool)
                 or not isinstance(value, (int, float))
                 or not math.isfinite(value)
                 or value < 0
             ):
-                raise ValueError(
-                    "Retry durations must be non-negative"
-                )
+                raise ValueError("Retry durations must be non-negative")
 
-        return self.remaining_ms > (
-            backoff_ms + minimum_attempt_ms
-        )
+        return self.remaining_ms > (backoff_ms + minimum_attempt_ms)
 
     def to_header(self) -> str:
 
@@ -168,5 +130,5 @@ class Deadline:
         return {
             "deadline_ms": self.deadline_ms,
             "remaining_ms": round(remaining, 2),
-            "expired": remaining <= 0
+            "expired": remaining <= 0,
         }

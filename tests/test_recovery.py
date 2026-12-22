@@ -1,19 +1,9 @@
 import pytest
 
-from retryguard.lab.recovery import (
-    RecoveryTracker,
-    summarize_phase,
-    count_states
-)
+from retryguard.lab.recovery import RecoveryTracker, count_states, summarize_phase
 
 
-def observation(
-    elapsed=1,
-    success=100,
-    requests=100,
-    opened=0,
-    half_open=0
-):
+def observation(elapsed=1, success=100, requests=100, opened=0, half_open=0):
 
     return {
         "phase_elapsed_seconds": elapsed,
@@ -22,8 +12,8 @@ def observation(
         "circuit_states": {
             "closed": 6 - opened - half_open,
             "open": opened,
-            "half_open": half_open
-        }
+            "half_open": half_open,
+        },
     }
 
 
@@ -198,25 +188,17 @@ def test_count_circuit_states():
 
     snapshot = {
         "services": {
-            "gateway": {
-                "circuit_breakers": {
-                    "orders": {"state": "open"}
-                }
-            },
+            "gateway": {"circuit_breakers": {"orders": {"state": "open"}}},
             "orders": {
                 "circuit_breakers": {
                     "inventory": {"state": "closed"},
-                    "payment": {"state": "half_open"}
+                    "payment": {"state": "half_open"},
                 }
-            }
+            },
         }
     }
 
-    assert count_states(snapshot) == {
-        "closed": 1,
-        "open": 1,
-        "half_open": 1
-    }
+    assert count_states(snapshot) == {"closed": 1, "open": 1, "half_open": 1}
 
 
 def test_empty_phase():
@@ -237,15 +219,15 @@ def test_weighted_phase_statistics():
             "successful": 100,
             "duration_seconds": 1,
             "service_invocations": 700,
-            "p95_ms": 20
+            "p95_ms": 20,
         },
         {
             "requests": 300,
             "successful": 0,
             "duration_seconds": 1,
             "service_invocations": 300,
-            "p95_ms": 10
-        }
+            "p95_ms": 10,
+        },
     ]
 
     result = summarize_phase(rows)

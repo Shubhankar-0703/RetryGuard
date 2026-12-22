@@ -3,48 +3,25 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-
 ROOT = Path("experiments/comparative")
 OUTPUT = Path("assets/benchmarks")
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
-baseline = json.loads(
-    (ROOT / "baseline/all_summary.json").read_text()
-)
+baseline = json.loads((ROOT / "baseline/all_summary.json").read_text())
 
-protected = json.loads(
-    (ROOT / "protected/all_summary.json").read_text()
-)
+protected = json.loads((ROOT / "protected/all_summary.json").read_text())
 
 scenarios = list(baseline)
 
-labels = [
-    "Healthy",
-    "10% Failure",
-    "50% Failure",
-    "100% Failure",
-    "Slow DB"
-]
+labels = ["Healthy", "10% Failure", "50% Failure", "100% Failure", "Slow DB"]
 
 
-def plot_metric(
-    metric,
-    title,
-    ylabel,
-    filename,
-    log_scale=False
-):
+def plot_metric(metric, title, ylabel, filename, log_scale=False):
 
-    before = [
-        baseline[s][metric]["mean"]
-        for s in scenarios
-    ]
+    before = [baseline[s][metric]["mean"] for s in scenarios]
 
-    after = [
-        protected[s][metric]["mean"]
-        for s in scenarios
-    ]
+    after = [protected[s][metric]["mean"] for s in scenarios]
 
     x = list(range(len(scenarios)))
 
@@ -53,27 +30,14 @@ def plot_metric(
     fig, ax = plt.subplots(figsize=(11, 6))
 
     bars1 = ax.bar(
-        [i - width / 2 for i in x],
-        before,
-        width,
-        label="Baseline",
-        color="#64748b"
+        [i - width / 2 for i in x], before, width, label="Baseline", color="#64748b"
     )
 
     bars2 = ax.bar(
-        [i + width / 2 for i in x],
-        after,
-        width,
-        label="Protected",
-        color="#2563eb"
+        [i + width / 2 for i in x], after, width, label="Protected", color="#2563eb"
     )
 
-    ax.set_title(
-        title,
-        fontsize=16,
-        fontweight="bold",
-        pad=20
-    )
+    ax.set_title(title, fontsize=16, fontweight="bold", pad=20)
 
     ax.set_ylabel(ylabel)
     ax.set_xticks(x, labels)
@@ -91,11 +55,7 @@ def plot_metric(
 
     fig.tight_layout()
 
-    fig.savefig(
-        OUTPUT / filename,
-        dpi=200,
-        bbox_inches="tight"
-    )
+    fig.savefig(OUTPUT / filename, dpi=200, bbox_inches="tight")
 
     plt.close(fig)
 
@@ -104,14 +64,14 @@ plot_metric(
     "amplification",
     "RetryGuard - Request Amplification",
     "Service invocations per gateway request",
-    "amplification.png"
+    "amplification.png",
 )
 
 plot_metric(
     "success_rate",
     "RetryGuard - Request Success Rate",
     "Success rate (%)",
-    "success_rate.png"
+    "success_rate.png",
 )
 
 plot_metric(
@@ -119,21 +79,21 @@ plot_metric(
     "RetryGuard - P95 Latency",
     "Latency (milliseconds, log scale)",
     "latency.png",
-    log_scale=True
+    log_scale=True,
 )
 
 plot_metric(
     "throughput",
     "RetryGuard - Request Throughput",
     "Completed requests per second",
-    "throughput.png"
+    "throughput.png",
 )
 
 plot_metric(
     "total_retries",
     "RetryGuard - Retry Traffic",
     "Mean retries per trial",
-    "retries.png"
+    "retries.png",
 )
 
 print(f"Generated 5 benchmark charts in {OUTPUT}")

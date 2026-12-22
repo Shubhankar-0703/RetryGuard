@@ -1,21 +1,14 @@
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 
 import networkx as nx
 
 from retryguard.amplification import calculate_amplification
 
-
-SEVERITY_ORDER = {
-    "critical": 0,
-    "high": 1,
-    "medium": 2,
-    "low": 3
-}
+SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
 
 @dataclass(frozen=True)
 class Recommendation:
-
     rule: str
     severity: str
     target: str
@@ -32,7 +25,7 @@ def generate_recommendations(
     graph: nx.DiGraph,
     entrypoint: str,
     amplification_threshold: float = 20,
-    blast_radius_threshold: float = 50
+    blast_radius_threshold: float = 50,
 ) -> list[Recommendation]:
 
     if entrypoint not in graph:
@@ -54,21 +47,15 @@ def generate_recommendations(
 
     graph = graph.subgraph(reachable)
 
-    result = calculate_amplification(
-        graph,
-        entrypoint,
-        requests=1
-    )
+    result = calculate_amplification(graph, entrypoint, requests=1)
 
     # Rule 1: High amplification
 
     for service in result["service_results"]:
-
         name = service["service"]
         amplification = service["amplification"]
 
         if amplification >= amplification_threshold:
-
             recommendations.append(
                 Recommendation(
                     rule="HIGH_AMPLIFICATION",
@@ -76,35 +63,27 @@ def generate_recommendations(
                     target=name,
                     evidence={
                         "invocations_per_request": amplification,
-                        "threshold": amplification_threshold
+                        "threshold": amplification_threshold,
                     },
                     explanation=(
-                        "The service receives excessive "
-                        "worst-case request traffic."
+                        "The service receives excessive worst-case request traffic."
                     ),
                     action=(
-                        "Evaluate circuit breakers and "
-                        "retry budgets on incoming edges."
-                    )
+                        "Evaluate circuit breakers and retry budgets on incoming edges."
+                    ),
                 )
             )
 
     # Rule 2: Retry stacking
 
     for source, middle in graph.edges():
-
         first = graph[source][middle]
 
         for target in graph.successors(middle):
-
             second = graph[middle][target]
 
             if first["retries"] > 0 and second["retries"] > 0:
-
-                multiplier = (
-                    (first["retries"] + 1)
-                    * (second["retries"] + 1)
-                )
+                multiplier = (first["retries"] + 1) * (second["retries"] + 1)
 
                 recommendations.append(
                     Recommendation(
@@ -114,36 +93,26 @@ def generate_recommendations(
                         evidence={
                             "first_retries": first["retries"],
                             "second_retries": second["retries"],
-                            "combined_attempt_multiplier": multiplier
+                            "combined_attempt_multiplier": multiplier,
                         },
                         explanation=(
-                            "Retries at consecutive layers "
-                            "multiply downstream traffic."
+                            "Retries at consecutive layers multiply downstream traffic."
                         ),
-                        action=(
-                            "Coordinate retry ownership "
-                            "across dependency layers."
-                        )
+                        action=("Coordinate retry ownership across dependency layers."),
                     )
                 )
 
     # Rule 3: Timeout mismatch
 
     for source, middle in graph.edges():
-
         parent_timeout = graph[source][middle]["timeout_ms"]
 
         for target in graph.successors(middle):
-
             child = graph[middle][target]
 
-            child_budget = (
-                child["timeout_ms"]
-                * (child["retries"] + 1)
-            )
+            child_budget = child["timeout_ms"] * (child["retries"] + 1)
 
             if child_budget > parent_timeout:
-
                 recommendations.append(
                     Recommendation(
                         rule="TIMEOUT_MISMATCH",
@@ -152,16 +121,15 @@ def generate_recommendations(
                         evidence={
                             "parent_timeout_ms": parent_timeout,
                             "child_attempt_budget_ms": child_budget,
-                            "excess_ms": child_budget - parent_timeout
+                            "excess_ms": child_budget - parent_timeout,
                         },
                         explanation=(
                             "The child can exhaust a larger "
                             "attempt budget than its caller allows."
                         ),
                         action=(
-                            "Propagate deadlines and coordinate "
-                            "downstream timeouts."
-                        )
+                            "Propagate deadlines and coordinate downstream timeouts."
+                        ),
                     )
                 )
 
@@ -172,47 +140,36 @@ def generate_recommendations(
     path_counts[entrypoint] = 1
 
     for source in nx.topological_sort(graph):
-
         for target in graph.successors(source):
-
             path_counts[target] += path_counts[source]
 
     for service, count in path_counts.items():
-
         if count > 1:
-
             recommendations.append(
                 Recommendation(
                     rule="MULTIPLE_PATHS",
                     severity="high",
                     target=service,
-                    evidence={
-                        "dependency_paths": count
-                    },
+                    evidence={"dependency_paths": count},
                     explanation=(
-                        "Multiple execution paths converge "
-                        "on this shared dependency."
+                        "Multiple execution paths converge on this shared dependency."
                     ),
                     action=(
                         "Evaluate aggregate traffic limits "
                         "and shared-dependency protection."
-                    )
+                    ),
                 )
             )
 
     # Rule 5: Critical dependencies
 
     for service in graph.nodes():
-
         affected = nx.ancestors(graph, service)
         affected.add(service)
 
-        blast_radius = (
-            len(affected) / len(graph.nodes()) * 100
-        )
+        blast_radius = len(affected) / len(graph.nodes()) * 100
 
         if blast_radius >= blast_radius_threshold:
-
             recommendations.append(
                 Recommendation(
                     rule="CRITICAL_DEPENDENCY",
@@ -220,27 +177,22 @@ def generate_recommendations(
                     target=service,
                     evidence={
                         "affected_services": sorted(affected),
-                        "blast_radius_percent": round(
-                            blast_radius, 2
-                        )
+                        "blast_radius_percent": round(blast_radius, 2),
                     },
                     explanation=(
                         "Failure of this dependency can "
                         "affect a large part of the system."
                     ),
                     action=(
-                        "Prioritize monitoring, isolation "
-                        "and recovery mechanisms."
-                    )
+                        "Prioritize monitoring, isolation and recovery mechanisms."
+                    ),
                 )
             )
 
     # Rule 6: Excessive retries
 
     for source, target, data in graph.edges(data=True):
-
         if data["retries"] >= 2:
-
             recommendations.append(
                 Recommendation(
                     rule="EXCESSIVE_RETRIES",
@@ -248,24 +200,18 @@ def generate_recommendations(
                     target=f"{source} -> {target}",
                     evidence={
                         "current_retries": data["retries"],
-                        "suggested_retries": 1
+                        "suggested_retries": 1,
                     },
                     explanation=(
-                        "Multiple retries may increase "
-                        "cascading failure amplification."
+                        "Multiple retries may increase cascading failure amplification."
                     ),
                     action=(
-                        "Benchmark a lower retry limit "
-                        "against transient failures."
-                    )
+                        "Benchmark a lower retry limit against transient failures."
+                    ),
                 )
             )
 
     return sorted(
         recommendations,
-        key=lambda item: (
-            SEVERITY_ORDER[item.severity],
-            item.rule,
-            item.target
-        )
+        key=lambda item: (SEVERITY_ORDER[item.severity], item.rule, item.target),
     )

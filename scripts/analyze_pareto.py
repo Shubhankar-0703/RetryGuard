@@ -1,27 +1,19 @@
 import argparse
 import json
-
 from pathlib import Path
 
 from rich.console import Console
 from rich.table import Table
 
 from retryguard.optimization.engine import save_json
-
-from retryguard.optimization.pareto import (
-    find_pareto_frontier,
-    analyze_dominance
-)
+from retryguard.optimization.pareto import analyze_dominance, find_pareto_frontier
 
 
 def main():
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument(
-        "--input",
-        required=True
-    )
+    parser.add_argument("--input", required=True)
 
     args = parser.parse_args()
 
@@ -46,12 +38,11 @@ def main():
         "Success %",
         "P95 ms",
         "Partial Amp",
-        "Outage Amp"
+        "Outage Amp",
     ]:
         table.add_column(column)
 
     for candidate in frontier:
-
         settings = candidate["settings"]
         obj = candidate["objectives"]
 
@@ -61,33 +52,26 @@ def main():
             str(settings["recovery_timeout"]),
             str(settings["retry_ratio"]),
             str(settings["base_delay_ms"]),
-            f"{100-obj['failure_rate']:.2f}",
+            f"{100 - obj['failure_rate']:.2f}",
             f"{obj['p95_ms']:.2f}",
             f"{obj['partial_amplification']:.2f}",
-            f"{obj['outage_amplification']:.2f}"
+            f"{obj['outage_amplification']:.2f}",
         )
 
     console.print(table)
 
-    dominance_table = Table(
-        title="Candidate Dominance Analysis"
-    )
+    dominance_table = Table(title="Candidate Dominance Analysis")
 
-    for column in [
-        "Candidate",
-        "Dominated By",
-        "Status"
-    ]:
+    for column in ["Candidate", "Dominated By", "Status"]:
         dominance_table.add_column(column)
 
     for item in analysis:
-
         dominance_table.add_row(
             item["candidate_id"],
             ", ".join(item["dominated_by"]) or "-",
             "[green]PARETO OPTIMAL[/green]"
             if item["pareto_optimal"]
-            else "[dim]DOMINATED[/dim]"
+            else "[dim]DOMINATED[/dim]",
         )
 
     console.print(dominance_table)
@@ -97,7 +81,7 @@ def main():
         "feasible_candidates": len(analysis),
         "pareto_candidates": len(frontier),
         "frontier": frontier,
-        "dominance_analysis": analysis
+        "dominance_analysis": analysis,
     }
 
     output = path.parent / "pareto_report.json"

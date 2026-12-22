@@ -2,9 +2,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
+from retryguard.resilience.circuit_breaker import CircuitState
 from retryguard.resilience.manager import ResilienceManager
 from retryguard.resilience.settings import ResilienceSettings
-from retryguard.resilience.circuit_breaker import CircuitState
 
 
 @pytest.fixture
@@ -23,34 +23,22 @@ def test_manager_settings():
 
 def test_same_breaker_reused(manager):
 
-    assert (
-        manager.get_breaker("database")
-        is manager.get_breaker("database")
-    )
+    assert manager.get_breaker("database") is manager.get_breaker("database")
 
 
 def test_independent_breakers(manager):
 
-    assert (
-        manager.get_breaker("database")
-        is not manager.get_breaker("bank_api")
-    )
+    assert manager.get_breaker("database") is not manager.get_breaker("bank_api")
 
 
 def test_same_budget_reused(manager):
 
-    assert (
-        manager.get_budget("database")
-        is manager.get_budget("database")
-    )
+    assert manager.get_budget("database") is manager.get_budget("database")
 
 
 def test_independent_budgets(manager):
 
-    assert (
-        manager.get_budget("database")
-        is not manager.get_budget("bank_api")
-    )
+    assert manager.get_budget("database") is not manager.get_budget("bank_api")
 
 
 def test_breaker_isolation(manager):
@@ -59,7 +47,6 @@ def test_breaker_isolation(manager):
     bank = manager.get_breaker("bank_api")
 
     for _ in range(5):
-
         token = database.acquire()
         database.record_failure(token)
 
@@ -81,9 +68,7 @@ def test_budget_isolation(manager):
 
 def test_policy_configuration():
 
-    manager = ResilienceManager(
-        ResilienceSettings(base_delay_ms=200)
-    )
+    manager = ResilienceManager(ResilienceSettings(base_delay_ms=200))
 
     policy = manager.get_policy(3)
 
@@ -110,7 +95,6 @@ def test_reset(manager):
     budget = manager.get_budget("database")
 
     for _ in range(5):
-
         token = breaker.acquire()
         breaker.record_failure(token)
 
@@ -125,11 +109,7 @@ def test_reset(manager):
 def test_concurrent_breaker_initialization(manager):
 
     with ThreadPoolExecutor(max_workers=10) as pool:
-
-        breakers = list(pool.map(
-            lambda _: manager.get_breaker("database"),
-            range(100)
-        ))
+        breakers = list(pool.map(lambda _: manager.get_breaker("database"), range(100)))
 
     assert len({id(item) for item in breakers}) == 1
 
@@ -137,10 +117,6 @@ def test_concurrent_breaker_initialization(manager):
 def test_concurrent_budget_initialization(manager):
 
     with ThreadPoolExecutor(max_workers=10) as pool:
-
-        budgets = list(pool.map(
-            lambda _: manager.get_budget("database"),
-            range(100)
-        ))
+        budgets = list(pool.map(lambda _: manager.get_budget("database"), range(100)))
 
     assert len({id(item) for item in budgets}) == 1

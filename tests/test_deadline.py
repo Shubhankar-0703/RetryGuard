@@ -1,13 +1,9 @@
 import pytest
 
-from retryguard.resilience.deadline import (
-    Deadline,
-    DeadlineExceeded
-)
+from retryguard.resilience.deadline import Deadline, DeadlineExceeded
 
 
 class FakeClock:
-
     def __init__(self):
 
         self.wall = 1000.0
@@ -37,9 +33,7 @@ def clock():
 def deadline(clock):
 
     return Deadline.from_timeout(
-        2000,
-        wall_clock=clock.wall_clock,
-        monotonic_clock=clock.monotonic_clock
+        2000, wall_clock=clock.wall_clock, monotonic_clock=clock.monotonic_clock
     )
 
 
@@ -84,7 +78,6 @@ def test_ensure_active_expired(deadline, clock):
     clock.advance(3)
 
     with pytest.raises(DeadlineExceeded):
-
         deadline.ensure_active()
 
 
@@ -95,9 +88,7 @@ def test_effective_timeout_below_remaining(deadline):
 
 def test_effective_timeout_above_remaining(deadline):
 
-    assert deadline.effective_timeout_ms(
-        3000
-    ) == pytest.approx(2000)
+    assert deadline.effective_timeout_ms(3000) == pytest.approx(2000)
 
 
 def test_effective_timeout_after_expiration(deadline, clock):
@@ -105,7 +96,6 @@ def test_effective_timeout_after_expiration(deadline, clock):
     clock.advance(3)
 
     with pytest.raises(DeadlineExceeded):
-
         deadline.effective_timeout_ms(1000)
 
 
@@ -143,7 +133,7 @@ def test_header_propagation(deadline, clock):
     downstream = Deadline.from_header(
         deadline.to_header(),
         wall_clock=clock.wall_clock,
-        monotonic_clock=clock.monotonic_clock
+        monotonic_clock=clock.monotonic_clock,
     )
 
     assert downstream.remaining_ms == pytest.approx(1250)
@@ -154,7 +144,7 @@ def test_propagation_preserves_deadline(deadline, clock):
     downstream = Deadline.from_header(
         deadline.to_header(),
         wall_clock=clock.wall_clock,
-        monotonic_clock=clock.monotonic_clock
+        monotonic_clock=clock.monotonic_clock,
     )
 
     assert downstream.to_header() == deadline.to_header()
@@ -184,55 +174,42 @@ def test_snapshot(deadline):
     assert data["expired"] is False
 
 
-@pytest.mark.parametrize(
-    "timeout",
-    [0, -1, float("nan"), float("inf"), True]
-)
+@pytest.mark.parametrize("timeout", [0, -1, float("nan"), float("inf"), True])
 def test_invalid_timeout(timeout):
 
     with pytest.raises(ValueError):
-
         Deadline.from_timeout(timeout)
 
 
-@pytest.mark.parametrize(
-    "header",
-    ["invalid", "", "nan", "inf", "-100"]
-)
+@pytest.mark.parametrize("header", ["invalid", "", "nan", "inf", "-100"])
 def test_invalid_header(header):
 
     with pytest.raises(ValueError):
-
         Deadline.from_header(header)
 
 
 def test_invalid_configured_timeout(deadline):
 
     with pytest.raises(ValueError):
-
         deadline.effective_timeout_ms(0)
 
 
 def test_invalid_backoff(deadline):
 
     with pytest.raises(ValueError):
-
         deadline.can_retry(-1)
 
 
 def test_invalid_minimum_attempt(deadline):
 
     with pytest.raises(ValueError):
-
         deadline.can_retry(100, -1)
 
 
 def test_expired_incoming_header(clock):
 
     deadline = Deadline.from_header(
-        "999000",
-        wall_clock=clock.wall_clock,
-        monotonic_clock=clock.monotonic_clock
+        "999000", wall_clock=clock.wall_clock, monotonic_clock=clock.monotonic_clock
     )
 
     assert deadline.expired

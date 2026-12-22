@@ -2,8 +2,8 @@ from dataclasses import asdict
 
 import pytest
 
-from retryguard.optimization.search_space import SearchSpace
 from retryguard.optimization.evaluator import evaluate_screening
+from retryguard.optimization.search_space import SearchSpace
 
 
 def valid_summaries():
@@ -12,11 +12,9 @@ def valid_summaries():
         "failure_50": {
             "success_rate": {"mean": 100},
             "amplification": {"mean": 9.38},
-            "p95_ms": {"mean": 102.03}
+            "p95_ms": {"mean": 102.03},
         },
-        "failure_100": {
-            "amplification": {"mean": 2.26}
-        }
+        "failure_100": {"amplification": {"mean": 2.26}},
     }
 
 
@@ -45,10 +43,7 @@ def test_unique_settings():
 
     candidates = list(SearchSpace().generate())
 
-    settings = [
-        tuple(sorted(asdict(c.settings).items()))
-        for c in candidates
-    ]
+    settings = [tuple(sorted(asdict(c.settings).items())) for c in candidates]
 
     assert len(settings) == len(set(settings))
 
@@ -56,14 +51,12 @@ def test_unique_settings():
 def test_all_candidates_protected():
 
     for candidate in SearchSpace().generate():
-
         assert candidate.settings.mode == "protected"
 
 
 def test_fixed_deadline():
 
     for candidate in SearchSpace().generate():
-
         assert candidate.settings.deadline_ms == 1900
 
 
@@ -89,7 +82,7 @@ def test_custom_search_space():
         failure_thresholds=(10,),
         recovery_timeouts=(0.5,),
         retry_ratios=(1.0,),
-        base_delays_ms=(25,)
+        base_delays_ms=(25,),
     )
 
     assert space.size == 1
@@ -99,25 +92,20 @@ def test_custom_search_space():
 def test_empty_dimension_rejected():
 
     with pytest.raises(ValueError):
-
         SearchSpace(failure_thresholds=())
 
 
 def test_duplicate_values_rejected():
 
     with pytest.raises(ValueError):
-
         SearchSpace(failure_thresholds=(20, 20))
 
 
 def test_invalid_settings_rejected():
 
-    space = SearchSpace(
-        failure_thresholds=(-1,)
-    )
+    space = SearchSpace(failure_thresholds=(-1,))
 
     with pytest.raises(ValueError):
-
         list(space.generate())
 
 
@@ -179,7 +167,6 @@ def test_missing_scenario_rejected():
     del data["failure_100"]
 
     with pytest.raises(ValueError):
-
         evaluate_screening(data)
 
 
@@ -190,5 +177,4 @@ def test_nonfinite_metric_rejected():
     data["failure_50"]["p95_ms"]["mean"] = float("nan")
 
     with pytest.raises(ValueError):
-
         evaluate_screening(data)

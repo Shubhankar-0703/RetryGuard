@@ -1,7 +1,6 @@
 from rich.console import Console
-from rich.table import Table
 from rich.panel import Panel
-
+from rich.table import Table
 
 console = Console()
 
@@ -20,9 +19,7 @@ def display_amplification(result: dict):
         f"Retry multiplier: {result['retry_multiplier']:.2f}x"
     )
 
-    console.print(
-        Panel(summary, title="System Summary", border_style="cyan")
-    )
+    console.print(Panel(summary, title="System Summary", border_style="cyan"))
 
     table = Table(title="Service Amplification Ranking")
 
@@ -34,7 +31,6 @@ def display_amplification(result: dict):
     table.add_column("Risk")
 
     for item in result["service_results"]:
-
         factor = item["amplification"]
 
         if factor >= 20:
@@ -52,7 +48,7 @@ def display_amplification(result: dict):
             f"{item['attempts']:,}",
             f"{factor:.2f}x",
             f"{item['retry_multiplier']:.2f}x",
-            risk
+            risk,
         )
 
     console.print(table)
@@ -65,12 +61,11 @@ def display_amplification(result: dict):
     edges.add_column("Total Traffic", justify="right")
 
     for edge in result["edge_traffic"]:
-
         edges.add_row(
             edge["source"],
             edge["target"],
             str(edge["max_attempts"]),
-            f"{edge['attempts']:,}"
+            f"{edge['attempts']:,}",
         )
 
     console.print(edges)

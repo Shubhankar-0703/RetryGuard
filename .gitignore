@@ -27,3 +27,21 @@ experiments/validation/smoke_*/
 
 experiments/recovery/**/logs/
 experiments/recovery/smoke_*/
+
+# Test coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+coverage.json
+
+# Code quality caches
+.ruff_cache/
+
+# Isolated security audit environment
+.venv-audit/
+
+# CI-generated reports
+test-results.xml
+security-report.json
+docker-logs.txt

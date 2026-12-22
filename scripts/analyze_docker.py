@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-
 ROOT = Path("experiments/docker")
 COMPARATIVE = ROOT / "comparative"
 
@@ -84,24 +83,22 @@ def main():
             mean_pass = mean <= target
             strict_pass = worst <= target
 
-        validation.append({
-            "scenario": scenario,
-            "metric": metric,
-            "operator": operator,
-            "target": target,
-            "mean": mean,
-            "worst": worst,
-            "mean_pass": mean_pass,
-            "strict_pass": strict_pass,
-        })
+        validation.append(
+            {
+                "scenario": scenario,
+                "metric": metric,
+                "operator": operator,
+                "target": target,
+                "mean": mean,
+                "worst": worst,
+                "mean_pass": mean_pass,
+                "strict_pass": strict_pass,
+            }
+        )
 
-    mean_score = sum(
-        item["mean_pass"] for item in validation
-    )
+    mean_score = sum(item["mean_pass"] for item in validation)
 
-    strict_score = sum(
-        item["strict_pass"] for item in validation
-    )
+    strict_score = sum(item["strict_pass"] for item in validation)
 
     result = {
         "comparison": comparison,
@@ -113,9 +110,7 @@ def main():
 
     output = ROOT / "comparison.json"
 
-    output.write_text(
-        json.dumps(result, indent=2)
-    )
+    output.write_text(json.dumps(result, indent=2))
 
     lines = [
         "# RetryGuard Docker Benchmark Report",
@@ -136,20 +131,18 @@ def main():
                 f"{values['protected']:.4f} |"
             )
 
-    lines.extend([
-        "",
-        "## Policy validation",
-        "",
-        "| Scenario | Metric | Target | Mean | Worst | Result |",
-        "|---|---|---|---:|---:|---|",
-    ])
+    lines.extend(
+        [
+            "",
+            "## Policy validation",
+            "",
+            "| Scenario | Metric | Target | Mean | Worst | Result |",
+            "|---|---|---|---:|---:|---|",
+        ]
+    )
 
     for item in validation:
-        status = (
-            "PASS"
-            if item["strict_pass"]
-            else "FAIL"
-        )
+        status = "PASS" if item["strict_pass"] else "FAIL"
 
         lines.append(
             f"| {item['scenario']} | "
@@ -159,26 +152,26 @@ def main():
             f"{item['worst']:.4f} | {status} |"
         )
 
-    lines.extend([
-        "",
-        f"Mean validation: {mean_score}/7",
-        "",
-        f"Strict validation: {strict_score}/7",
-        "",
-        "## Limitations",
-        "",
-        "- Local containerized experimental environment.",
-        "- Three trials per scenario.",
-        "- Randomized failure injection.",
-        "- Throughput includes unsuccessful requests.",
-        "- Results do not establish production guarantees.",
-    ])
+    lines.extend(
+        [
+            "",
+            f"Mean validation: {mean_score}/7",
+            "",
+            f"Strict validation: {strict_score}/7",
+            "",
+            "## Limitations",
+            "",
+            "- Local containerized experimental environment.",
+            "- Three trials per scenario.",
+            "- Randomized failure injection.",
+            "- Throughput includes unsuccessful requests.",
+            "- Results do not establish production guarantees.",
+        ]
+    )
 
     report = ROOT / "findings.md"
 
-    report.write_text(
-        "\n".join(lines) + "\n"
-    )
+    report.write_text("\n".join(lines) + "\n")
 
     print(f"Mean validation: {mean_score}/7")
     print(f"Strict validation: {strict_score}/7")

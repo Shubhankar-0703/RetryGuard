@@ -53,10 +53,7 @@ def test_fractional_token_denies_retry():
 
 
 def test_zero_retry_ratio():
-    budget = RetryBudget(
-        retry_ratio=0,
-        initial_tokens=0
-    )
+    budget = RetryBudget(retry_ratio=0, initial_tokens=0)
 
     for _ in range(100):
         budget.record_request()
@@ -65,10 +62,7 @@ def test_zero_retry_ratio():
 
 
 def test_full_retry_ratio():
-    budget = RetryBudget(
-        retry_ratio=1,
-        initial_tokens=0
-    )
+    budget = RetryBudget(retry_ratio=1, initial_tokens=0)
 
     budget.record_request()
 
@@ -135,10 +129,7 @@ def test_reset():
     assert metrics["denied_retries"] == 0
 
 
-@pytest.mark.parametrize(
-    "ratio",
-    [-0.1, 1.1, float("nan"), float("inf"), True]
-)
+@pytest.mark.parametrize("ratio", [-0.1, 1.1, float("nan"), float("inf"), True])
 def test_invalid_ratio(ratio):
     with pytest.raises(ValueError):
         RetryBudget(retry_ratio=ratio)
@@ -161,19 +152,10 @@ def test_negative_initial_tokens():
 
 def test_concurrent_retries():
 
-    budget = RetryBudget(
-        capacity=20,
-        initial_tokens=20
-    )
+    budget = RetryBudget(capacity=20, initial_tokens=20)
 
     with ThreadPoolExecutor(max_workers=10) as pool:
-
-        results = list(
-            pool.map(
-                lambda _: budget.allow_retry(),
-                range(100)
-            )
-        )
+        results = list(pool.map(lambda _: budget.allow_retry(), range(100)))
 
     assert sum(results) == 20
     assert budget.available_tokens == 0
@@ -182,19 +164,10 @@ def test_concurrent_retries():
 
 def test_concurrent_replenishment():
 
-    budget = RetryBudget(
-        capacity=100,
-        initial_tokens=0
-    )
+    budget = RetryBudget(capacity=100, initial_tokens=0)
 
     with ThreadPoolExecutor(max_workers=10) as pool:
-
-        list(
-            pool.map(
-                lambda _: budget.record_request(),
-                range(100)
-            )
-        )
+        list(pool.map(lambda _: budget.record_request(), range(100)))
 
     assert budget.available_tokens == 20
     assert budget.snapshot()["original_requests"] == 100
@@ -205,7 +178,6 @@ def test_retry_storm_simulation():
     budget = RetryBudget()
 
     for _ in range(100):
-
         budget.record_request()
 
         for _ in range(2):

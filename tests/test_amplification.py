@@ -1,23 +1,18 @@
-import pytest
 import networkx as nx
+import pytest
 
+from retryguard.amplification import calculate_amplification
 from retryguard.config import load_config
 from retryguard.graph import build_graph
-from retryguard.amplification import calculate_amplification
 
 
 @pytest.fixture
 def graph():
-    return build_graph(
-        load_config("configs/services.yaml")
-    )
+    return build_graph(load_config("configs/services.yaml"))
 
 
 def get_service(result, name):
-    return next(
-        item for item in result["service_results"]
-        if item["service"] == name
-    )
+    return next(item for item in result["service_results"] if item["service"] == name)
 
 
 def test_database_amplification(graph):
@@ -73,11 +68,8 @@ def test_single_request(graph):
 def test_invalid_requests(graph):
 
     for requests in [0, -1, 1.5, True]:
-
         with pytest.raises(ValueError):
-            calculate_amplification(
-                graph, "gateway", requests
-            )
+            calculate_amplification(graph, "gateway", requests)
 
 
 def test_invalid_entrypoint(graph):

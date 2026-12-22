@@ -1,5 +1,5 @@
-import os
 import argparse
+import os
 
 import uvicorn
 
@@ -11,10 +11,7 @@ def main():
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument(
-        "service",
-        choices=list(SERVICE_PORTS)
-    )
+    parser.add_argument("service", choices=list(SERVICE_PORTS))
 
     args = parser.parse_args()
 
@@ -24,7 +21,7 @@ def main():
         app,
         host=os.getenv("RETRYGUARD_BIND_HOST", "127.0.0.1"),
         port=SERVICE_PORTS[args.service],
-        log_level="warning"
+        log_level="warning",
     )
 
 

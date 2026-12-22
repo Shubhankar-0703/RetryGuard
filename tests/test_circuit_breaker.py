@@ -1,13 +1,9 @@
 import pytest
 
-from retryguard.resilience.circuit_breaker import (
-    CircuitBreaker,
-    CircuitState
-)
+from retryguard.resilience.circuit_breaker import CircuitBreaker, CircuitState
 
 
 class FakeClock:
-
     def __init__(self):
         self.now = 0.0
 
@@ -25,11 +21,7 @@ def clock():
 
 @pytest.fixture
 def breaker(clock):
-    return CircuitBreaker(
-        failure_threshold=3,
-        recovery_timeout=10,
-        clock=clock
-    )
+    return CircuitBreaker(failure_threshold=3, recovery_timeout=10, clock=clock)
 
 
 def fail(breaker):

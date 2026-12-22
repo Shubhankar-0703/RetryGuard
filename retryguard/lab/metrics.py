@@ -1,9 +1,8 @@
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 
 
 @dataclass
 class ServiceMetrics:
-
     received_requests: int = 0
     successful_requests: int = 0
     failed_requests: int = 0
@@ -18,15 +17,10 @@ class ServiceMetrics:
 
         result = asdict(self)
 
-        completed = (
-            self.successful_requests
-            + self.failed_requests
-        )
+        completed = self.successful_requests + self.failed_requests
 
         result["average_latency_ms"] = round(
-            self.total_latency_ms / completed
-            if completed else 0,
-            2
+            self.total_latency_ms / completed if completed else 0, 2
         )
 
         return result

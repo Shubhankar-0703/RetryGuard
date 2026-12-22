@@ -1,6 +1,5 @@
 import os
 
-
 SERVICE_PORTS = {
     "gateway": 8000,
     "orders": 8001,

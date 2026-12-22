@@ -16,9 +16,7 @@ def test_local_service_url(monkeypatch, service, port):
         raising=False,
     )
 
-    assert get_service_url(service) == (
-        f"http://127.0.0.1:{port}"
-    )
+    assert get_service_url(service) == (f"http://127.0.0.1:{port}")
 
 
 @pytest.mark.parametrize(
@@ -42,9 +40,7 @@ def test_trailing_slash_removed(monkeypatch):
         "http://database:8004/",
     )
 
-    assert get_service_url("database") == (
-        "http://database:8004"
-    )
+    assert get_service_url("database") == ("http://database:8004")
 
 
 def test_empty_override_uses_default(monkeypatch):
@@ -53,9 +49,7 @@ def test_empty_override_uses_default(monkeypatch):
         "",
     )
 
-    assert get_service_url("database") == (
-        "http://127.0.0.1:8004"
-    )
+    assert get_service_url("database") == ("http://127.0.0.1:8004")
 
 
 def test_unknown_service():

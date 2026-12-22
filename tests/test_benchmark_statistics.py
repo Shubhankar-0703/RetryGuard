@@ -1,9 +1,9 @@
 import pytest
 
 from retryguard.lab.statistics import (
-    summarize_values,
+    compare_summaries,
     percentage_reduction,
-    compare_summaries
+    summarize_values,
 )
 
 
@@ -45,15 +45,12 @@ def test_sample_count():
 def test_empty_observations():
 
     with pytest.raises(ValueError):
-
         summarize_values([])
 
 
 def test_amplification_reduction():
 
-    assert percentage_reduction(
-        85, 7
-    ) == pytest.approx(91.7647)
+    assert percentage_reduction(85, 7) == pytest.approx(91.7647)
 
 
 def test_no_reduction():
@@ -78,23 +75,14 @@ def test_zero_baseline():
 
 def test_compare_summaries():
 
-    baseline = {
-        "amplification": {"mean": 85}
-    }
+    baseline = {"amplification": {"mean": 85}}
 
-    protected = {
-        "amplification": {"mean": 7}
-    }
+    protected = {"amplification": {"mean": 7}}
 
-    result = compare_summaries(
-        baseline,
-        protected
-    )
+    result = compare_summaries(baseline, protected)
 
     assert result["amplification"]["baseline"] == 85
 
     assert result["amplification"]["protected"] == 7
 
-    assert result["amplification"][
-        "reduction_percent"
-    ] == pytest.approx(91.7647)
+    assert result["amplification"]["reduction_percent"] == pytest.approx(91.7647)

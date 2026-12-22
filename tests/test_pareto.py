@@ -1,52 +1,36 @@
 import pytest
 
 from retryguard.optimization.pareto import (
+    analyze_dominance,
     dominates,
     extract_objectives,
     find_pareto_frontier,
-    analyze_dominance
 )
 
 
-def objectives(
-    failure=0,
-    latency=100,
-    partial=9,
-    outage=2
-):
+def objectives(failure=0, latency=100, partial=9, outage=2):
     return {
         "failure_rate": failure,
         "p95_ms": latency,
         "partial_amplification": partial,
-        "outage_amplification": outage
+        "outage_amplification": outage,
     }
 
 
-def candidate(
-    name,
-    success=100,
-    latency=100,
-    partial=9,
-    outage=2,
-    feasible=True
-):
+def candidate(name, success=100, latency=100, partial=9, outage=2, feasible=True):
     return {
         "candidate_id": name,
         "status": "completed",
         "settings": {},
-        "evaluation": {
-            "feasible": feasible
-        },
+        "evaluation": {"feasible": feasible},
         "summaries": {
             "failure_50": {
                 "success_rate": {"mean": success},
                 "p95_ms": {"mean": latency},
-                "amplification": {"mean": partial}
+                "amplification": {"mean": partial},
             },
-            "failure_100": {
-                "amplification": {"mean": outage}
-            }
-        }
+            "failure_100": {"amplification": {"mean": outage}},
+        },
     }
 
 
@@ -104,9 +88,7 @@ def test_extract_objectives():
 
 def test_single_candidate():
 
-    frontier = find_pareto_frontier([
-        candidate("A")
-    ])
+    frontier = find_pareto_frontier([candidate("A")])
 
     assert len(frontier) == 1
 
@@ -118,10 +100,7 @@ def test_empty_frontier():
 
 def test_dominated_candidate_removed():
 
-    results = [
-        candidate("A", latency=80),
-        candidate("B", latency=100)
-    ]
+    results = [candidate("A", latency=80), candidate("B", latency=100)]
 
     frontier = find_pareto_frontier(results)
 
@@ -133,7 +112,7 @@ def test_tradeoff_candidates_retained():
 
     results = [
         candidate("A", latency=80, outage=3),
-        candidate("B", latency=100, outage=2)
+        candidate("B", latency=100, outage=2),
     ]
 
     assert len(find_pareto_frontier(results)) == 2
@@ -141,10 +120,7 @@ def test_tradeoff_candidates_retained():
 
 def test_infeasible_candidate_excluded():
 
-    results = [
-        candidate("A", latency=50, feasible=False),
-        candidate("B", latency=100)
-    ]
+    results = [candidate("A", latency=50, feasible=False), candidate("B", latency=100)]
 
     frontier = find_pareto_frontier(results)
 
@@ -154,30 +130,21 @@ def test_infeasible_candidate_excluded():
 
 def test_error_candidate_excluded():
 
-    results = [
-        {"candidate_id": "A", "status": "error"},
-        candidate("B")
-    ]
+    results = [{"candidate_id": "A", "status": "error"}, candidate("B")]
 
     assert len(find_pareto_frontier(results)) == 1
 
 
 def test_equal_candidates_retained():
 
-    results = [
-        candidate("A"),
-        candidate("B")
-    ]
+    results = [candidate("A"), candidate("B")]
 
     assert len(find_pareto_frontier(results)) == 2
 
 
 def test_dominance_analysis():
 
-    results = [
-        candidate("A", latency=80),
-        candidate("B", latency=100)
-    ]
+    results = [candidate("A", latency=80), candidate("B", latency=100)]
 
     analysis = analyze_dominance(results)
 
@@ -197,25 +164,13 @@ def test_nonfinite_objective_rejected():
 def test_actual_screening_tradeoffs():
 
     results = [
-        candidate("004", latency=91.81,
-                  partial=9.36, outage=1.97),
-
-        candidate("007", latency=71.21,
-                  partial=9.13, outage=2.09),
-
-        candidate("011", latency=66.87,
-                  partial=9.46, outage=2.33),
-
-        candidate("008", latency=100.30,
-                  partial=9.54, outage=1.99),
-
-        candidate("012", latency=126.25,
-                  partial=9.97, outage=2.25)
+        candidate("004", latency=91.81, partial=9.36, outage=1.97),
+        candidate("007", latency=71.21, partial=9.13, outage=2.09),
+        candidate("011", latency=66.87, partial=9.46, outage=2.33),
+        candidate("008", latency=100.30, partial=9.54, outage=1.99),
+        candidate("012", latency=126.25, partial=9.97, outage=2.25),
     ]
 
     frontier = find_pareto_frontier(results)
 
-    assert [
-        item["candidate_id"]
-        for item in frontier
-    ] == ["004", "007", "011"]
+    assert [item["candidate_id"] for item in frontier] == ["004", "007", "011"]
