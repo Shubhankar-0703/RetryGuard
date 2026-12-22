@@ -14,23 +14,49 @@ configurable resilience mechanisms, controlled experiments,
 multi-objective optimization and automated engineering
 quality gates.
 
-### Key Experimental Results
+### Key Experimental Findings
 
-| Measurement | Result |
+The experiments reveal a trade-off between severe-failure
+containment and partial-failure performance.
+
+| Measurement | Baseline | Protected |
+|---|---:|---:|
+| 50% failure success rate | 100% | 100% |
+| 50% failure amplification | 9.23x | 9.54x |
+| 50% failure P95 latency | 30 ms | 103 ms |
+| 50% failure completion throughput | 584 req/s | 237 req/s |
+| Complete outage amplification | 85x | 1.99x |
+| Complete outage success rate | 0% | 0% |
+| Slow database P95 time-to-fail | 6.0 s | 1.9 s |
+| Slow database success rate | 0% | 0% |
+
+During complete database failure, protected execution
+substantially reduced unnecessary downstream work.
+
+During partial failures, the same policy increased latency
+and reduced throughput without improving observed success.
+
+The slow-database result represents faster failure, not
+improved successful request latency.
+
+These are rounded descriptive observations from three
+Docker trials per scenario and execution mode.
+
+### Experimental Scope
+
+| Measurement | Recorded count |
 |---|---:|
-| Complete outage amplification reduction | 97.65% |
-| Complete outage retry reduction | 99.37% |
-| Database invocation reduction during outage | 99.42% |
-| Slow database P95 latency reduction | 68.32% |
 | Policy candidates evaluated | 16 |
 | Extended finalist validation trials | 100 |
 | Docker comparative benchmark trials | 30 |
 | Sustained recovery experiments | 6 |
-| Automated tests | 454 |
-| Branch-inclusive package coverage | 85.72% |
 
-These results describe controlled local experiments,
-not production-scale performance guarantees.
+The policy search and validation used the same laboratory
+environment. Generalization to unseen topologies and
+workloads has not been independently established.
+
+Engineering quality metrics are reported separately in
+Section 14 and do not establish scientific validity.
 
 ## 2. Problem Statement
 
@@ -174,6 +200,10 @@ on service dependency calls.
 
 It does not apply coordinated deadline propagation,
 circuit breaking or retry budgets.
+
+This immediate-retry baseline is a simple reference
+policy, not a comparison against all established
+production retry implementations.
 
 A healthy request produces seven service invocations.
 
@@ -348,11 +378,11 @@ per execution mode, and 100 root requests per trial.
 
 ![Outage amplification comparison](../assets/benchmarks/docker/amplification.png)
 
-### Slow Database
+### Slow Database: Time-to-Fail
 
 | Metric | Baseline | Protected |
 |---|---:|---:|
-| P95 latency | 6045.18 ms | 1914.84 ms |
+| P95 time-to-fail | 6045.18 ms | 1914.84 ms |
 | Amplification | 85.00x | 2.84x |
 | Success rate | 0% | 0% |
 
@@ -382,7 +412,7 @@ At 50% database failure probability:
 | Amplification | 9.23x | 9.54x |
 
 Protected throughput decreased by approximately
-59.46% in this scenario.
+59% in this scenario.
 
 The experimental results demonstrate a trade-off
 between partial-failure performance and severe
@@ -509,13 +539,28 @@ differently under another workload.
 The experiments use a local six-service laboratory
 and closed-loop workload generation.
 
+Comparative Docker results are based on three trials
+per scenario and execution mode.
+
+Formal confidence intervals and independent mechanism
+effect estimates have not been established.
+
+Policy tuning and finalist validation used the same
+laboratory environment, introducing selection bias
+and limiting claims of generalizability.
+
 Future investigations could include:
 
 - Open-loop workload generation.
 - Larger service dependency graphs.
 - Multi-host deployments.
 - Controlled resource saturation.
-- Mechanism ablation experiments.
+- Full factorial mechanism ablation experiments.
+- Stronger industry-inspired retry baselines.
+- Pilot-based statistical sample size planning.
+- Trial-level bootstrap confidence intervals.
+- Independent held-out topology validation.
+- Mathematical model-versus-measurement validation.
 - Distributed tracing integration.
 - Adaptive resilience policies.
 - Longer experiments and statistical inference.

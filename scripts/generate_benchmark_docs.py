@@ -90,11 +90,26 @@ def main():
         "This report compares baseline and protected execution",
         "using recorded Docker benchmark experiments.",
         "",
-        "| Measurement | Baseline | Protected | Reduction |",
+        "| Measurement | Baseline | Protected | Relative change |",
         "|---|---:|---:|---:|",
     ]
 
     highlights = [
+        (
+            "50% failure amplification",
+            "failure_50",
+            "amplification",
+        ),
+        (
+            "50% failure P95 latency (ms)",
+            "failure_50",
+            "p95_ms",
+        ),
+        (
+            "50% failure completion throughput (req/s)",
+            "failure_50",
+            "throughput",
+        ),
         (
             "Complete outage amplification",
             "failure_100",
@@ -111,7 +126,7 @@ def main():
             "database_invocations",
         ),
         (
-            "Slow database P95 latency",
+            "Slow database P95 time-to-fail (ms)",
             "slow_database",
             "p95_ms",
         ),
@@ -120,18 +135,35 @@ def main():
     for label, scenario, metric in highlights:
         before = mean(baseline, scenario, metric)
         after = mean(protected, scenario, metric)
-        improvement = reduction(before, after)
+        change = reduction(before, after)
 
-        lines.append(f"| {label} | {before:,.2f} | {after:,.2f} | {improvement:.2f}% |")
+        change_text = "N/A" if change is None else f"{-change:+.0f}%"
+
+        lines.append(f"| {label} | {before:,.2f} | {after:,.2f} | {change_text} |")
 
     lines.extend(
         [
             "",
+            "Both modes achieved 100% observed success in healthy",
+            "and partial-failure scenarios.",
+            "",
+            "Protected execution incurred higher latency and lower",
+            "completion throughput during partial failures.",
+            "",
             "Both modes recorded zero successful root requests",
             "during complete outage and slow database scenarios.",
             "",
+            "Executive summary changes are rounded descriptive",
+            "estimates based on three trials per experimental cell.",
+            "They are not confidence intervals or universal guarantees.",
+            "",
             "Reduced amplification demonstrates failure containment,",
             "not restored end-to-end availability.",
+            "",
+            "The baseline uses immediate retries without the combined",
+            "protected-mode mechanisms. It is a simple reference policy,",
+            "not a representative comparison against all production",
+            "retry implementations.",
             "",
             "## 2. Experimental Methodology",
             "",
@@ -288,8 +320,16 @@ def main():
             "",
             "### Slow Dependency Containment",
             "",
-            "Protected execution reduced tail latency and",
+            "Protected execution reduced P95 time-to-fail and",
             "invocation amplification during slow database trials.",
+            "",
+            "Neither mode successfully completed root requests.",
+            "The protected request deadline is 1900 ms.",
+            "The observed time-to-fail is consistent with deadline",
+            "enforcement, but its independent contribution has not",
+            "been isolated experimentally.",
+            "",
+            "This is not an improvement in successful request latency.",
             "",
             "### Retry Budget Interpretation",
             "",
@@ -306,6 +346,11 @@ def main():
             "- Closed-loop workload rather than open-loop arrivals.",
             "- No claim of production-scale performance.",
             "- No comprehensive mechanism ablation study.",
+            "- No formal confidence intervals for comparative effects.",
+            "- Immediate retries provide a simple reference baseline.",
+            "- Policy selection and validation used the same laboratory.",
+            "- No independent held-out topology validation.",
+            "- Individual mechanism contributions remain unestablished.",
             "- Random failure realizations may differ across trials.",
             "- Complete outages remain unavailable.",
             "- Faster failed requests do not imply improved goodput.",

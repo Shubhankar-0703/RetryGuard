@@ -35,8 +35,8 @@ git clone https://github.com/Shubhankar-0703/RetryGuard.git
 cd RetryGuard
 ```
 
-While the repository is private, authorized GitHub
-access is required.
+The repository is public and can be cloned without
+GitHub authentication.
 
 Create an isolated Python environment:
 
