@@ -93,3 +93,41 @@ Runtime dependency isolation has been verified.
 
 This verification does not constitute a comprehensive
 container operating system vulnerability assessment.
+
+## Repository History Verification
+
+Final release preparation audit: 2026-12-22.
+
+| Check | Result |
+|---|---|
+| Historical commits scanned | 43 |
+| Historical content scanned | 10.31 MB |
+| Historical secret findings | 0 |
+| Gitleaks history scan exit code | 0 |
+| Committed source directory scan | Passed |
+| Working directory scan | Passed |
+| Git object integrity | No corruption reported |
+| Original and cleaned source trees | Identical |
+
+The original and cleaned repository snapshots
+produced identical Git tree hashes:
+
+    6f12df9e2b14f9f2dc01a2e34ad4f77302337fb5
+
+Two dangling blobs were reported by Git.
+These do not independently indicate corruption.
+
+The isolated runtime dependency audit reported
+no known vulnerabilities. The local RetryGuard
+package was not audited by the dependency database.
+
+The optional benchmark environment retains
+the documented Pillow 13.0.0 vulnerability.
+No fixed version was reported by the audit,
+and the package index returned 13.0.0 as latest.
+
+Runtime isolation mitigates exposure but does
+not resolve the underlying vulnerability.
+
+Secret scanning and dependency auditing are
+limited checks, not comprehensive security guarantees.

@@ -569,3 +569,30 @@ metrics endpoints to untrusted networks.
 RetryGuard is an experimental distributed systems engineering
 project focused on failure containment, measurement,
 reproducibility, and resilience trade-offs.
+
+## Engineering Case Study
+
+Read the [complete engineering case study](docs/engineering-case-study.md)
+for the problem formulation, mathematical model, architectural decisions,
+experimental investigation, optimization methodology, performance
+trade-offs and engineering lessons.
+
+## Reproduce the Experiments
+
+The [complete reproducibility guide](docs/reproducibility.md)
+describes environment setup, native and Docker execution,
+controlled fault injection, comparative benchmarks,
+policy optimization, sustained recovery and quality gates.
+
+New reproduction experiments should be stored separately
+from the original recorded experimental evidence.
+
+## Repository Policies
+
+| Document | Purpose |
+|---|---|
+| [License](LICENSE) | MIT licensing terms |
+| [Contributing](CONTRIBUTING.md) | Development and contribution guidelines |
+| [Security](SECURITY.md) | Vulnerability reporting and operational boundaries |
+| [Changelog](CHANGELOG.md) | Version history and notable changes |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | Community participation standards |

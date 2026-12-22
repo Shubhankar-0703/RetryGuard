@@ -45,3 +45,7 @@ coverage.json
 test-results.xml
 security-report.json
 docker-logs.txt
+
+# Local reproduction experiments
+/experiments/reproduction/
+.venv-final-audit/
